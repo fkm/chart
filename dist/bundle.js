@@ -2980,12 +2980,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var lodash_debounce__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(109);
 /* harmony import */ var lodash_debounce__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(lodash_debounce__WEBPACK_IMPORTED_MODULE_2__);
 /* harmony import */ var _datasets__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(124);
-/* harmony import */ var _sources__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(424);
-/* harmony import */ var _axis_x__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(458);
-/* harmony import */ var _axis_y__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(514);
-/* harmony import */ var _tooltip__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(569);
-/* harmony import */ var _frame__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(570);
-/* harmony import */ var _glass__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(571);
+/* harmony import */ var _sources__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(425);
+/* harmony import */ var _axis_x__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(459);
+/* harmony import */ var _axis_y__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(515);
+/* harmony import */ var _tooltip__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(570);
+/* harmony import */ var _frame__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(571);
+/* harmony import */ var _glass__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(572);
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
@@ -5825,7 +5825,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var lodash_debounce__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(109);
 /* harmony import */ var lodash_debounce__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(lodash_debounce__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _functions_draw_dataset__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(125);
-/* harmony import */ var _functions_utilities__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(376);
+/* harmony import */ var _functions_utilities__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(377);
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
@@ -5885,22 +5885,73 @@ var Datasets = /*#__PURE__*/function () {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "interpolateGridIndex", function() { return interpolateGridIndex; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "default", function() { return drawDataset; });
 /* harmony import */ var chroma_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(126);
 /* harmony import */ var d3_scale__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(222);
 /* harmony import */ var d3_shape__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(2);
-/* harmony import */ var _utilities__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(376);
+/* harmony import */ var marchingsquares__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(376);
+/* harmony import */ var _utilities__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(377);
+function _callSpread(a, e, l) { return a.apply(e, l); }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 // NPM Dependencies
+
 
 
 
 
 // Local Dependencies
 
+function interpolateGridIndex(values, index) {
+  var lower = Math.max(0, Math.min(Math.floor(index), values.length - 1));
+  var upper = Math.min(lower + 1, values.length - 1);
+  return +values[lower] + (values[upper] - values[lower]) * (index - lower);
+}
 function drawDataset(selection, chart, dataset) {
-  var getColor = Object(_utilities__WEBPACK_IMPORTED_MODULE_3__["getColorConverter"])(dataset);
-  var yAxis = Object(_utilities__WEBPACK_IMPORTED_MODULE_3__["getDatasetAxis"])(chart, dataset) === chart.yAxisRight ? 'yAxisRight' : 'yAxisLeft';
+  var getColor = dataset.type === 'marching' ? null : Object(_utilities__WEBPACK_IMPORTED_MODULE_4__["getColorConverter"])(dataset);
+  var yAxis = Object(_utilities__WEBPACK_IMPORTED_MODULE_4__["getDatasetAxis"])(chart, dataset) === chart.yAxisRight ? 'yAxisRight' : 'yAxisLeft';
   switch (dataset.type) {
+    case 'marching':
+      {
+        var thresholds = dataset.thresholds || [20, 40, 60, 80, 100];
+        var values = dataset.values.map(function (row) {
+          return row.map(function (value) {
+            return value == null ? 0 : value;
+          });
+        });
+        selection.selectAll(".dataset__marching--".concat(dataset.key)).remove();
+        var group_selection = selection.append('g').attr('class', "dataset__marching dataset__marching--".concat(dataset.key)).attr('clip-path', "url(#clip--".concat(chart.config.key, ")"));
+        thresholds.slice(0, -1).forEach(function (lower, index) {
+          var upper = thresholds[index + 1] + (index === thresholds.length - 2 ? 0.001 : 0);
+          var rings = Object(marchingsquares__WEBPACK_IMPORTED_MODULE_3__["isoBands"])(values, lower, upper - lower);
+          var path = rings.map(function (ring) {
+            return ring.map(function (point, point_index) {
+              var x = chart.xAxis.scale(interpolateGridIndex(dataset.x, point[0]));
+              var y = chart[yAxis].scale(interpolateGridIndex(dataset.levels, point[1]));
+              return "".concat(point_index ? 'L' : 'M').concat(x, ",").concat(y);
+            }).join('') + 'Z';
+          }).join('');
+          var opacity = 0.25 + 0.6 * index / Math.max(1, thresholds.length - 2);
+          group_selection.append('path').attr('class', 'dataset__marching__band').attr('fill', dataset.colors ? dataset.colors[index] : "rgba(120,120,120,".concat(opacity, ")")).attr('fill-rule', 'evenodd').attr('stroke', 'none').attr('d', path);
+        });
+        if (dataset.terrain != null) {
+          var terrainValues = Array.isArray(dataset.terrain) ? dataset.terrain : dataset.x.map(function () {
+            return dataset.terrain;
+          });
+          var terrain = Object(d3_shape__WEBPACK_IMPORTED_MODULE_2__["area"])().x(function (value, index) {
+            return chart.xAxis.scale(dataset.x[index]);
+          }).y0(chart[yAxis].scale(_callSpread(Math.min, Math, _toConsumableArray(chart[yAxis].scale.domain())))).y1(function (value) {
+            return chart[yAxis].scale(value);
+          });
+          group_selection.append('path').datum(terrainValues).attr('class', 'dataset__marching__terrain').attr('fill', '#8b6b4a').attr('stroke', 'none').attr('d', terrain);
+        }
+        break;
+      }
     case 'line':
       {
         var path = Object(d3_shape__WEBPACK_IMPORTED_MODULE_2__["line"])().defined(function (datum) {
@@ -5956,13 +6007,13 @@ function drawDataset(selection, chart, dataset) {
       {
         var datum = dataset.values[0];
         selection.selectAll(".dataset__static--".concat(dataset.key)).remove();
-        var group_selection = selection.append('g').attr('class', "dataset__static dataset__static--".concat(dataset.key));
+        var _group_selection = selection.append('g').attr('class', "dataset__static dataset__static--".concat(dataset.key));
         if (datum.hasOwnProperty('y')) {
-          group_selection.append('line').attr('class', 'dataset__static__line').attr('clip-path', "url(#clip--".concat(chart.config.key, ")")).attr('stroke', getColor(null)).attr('x1', 0).attr('x2', chart.innerWidth).attr('y1', chart[yAxis].scale(datum.y)).attr('y2', chart[yAxis].scale(datum.y) + 1);
-          group_selection.append('text').attr('class', 'dataset__static__label').attr('fill', getColor(null)).attr('x', 10).attr('y', chart[yAxis].scale(datum.y) - 6).text(dataset.label);
+          _group_selection.append('line').attr('class', 'dataset__static__line').attr('clip-path', "url(#clip--".concat(chart.config.key, ")")).attr('stroke', getColor(null)).attr('x1', 0).attr('x2', chart.innerWidth).attr('y1', chart[yAxis].scale(datum.y)).attr('y2', chart[yAxis].scale(datum.y) + 1);
+          _group_selection.append('text').attr('class', 'dataset__static__label').attr('fill', getColor(null)).attr('x', 10).attr('y', chart[yAxis].scale(datum.y) - 6).text(dataset.label);
         } else {
-          group_selection.append('line').attr('class', 'dataset__static__line').attr('clip-path', "url(#clip--".concat(chart.config.key, ")")).attr('stroke', getColor(null)).attr('x1', chart.xAxis.scale(datum.x)).attr('x2', chart.xAxis.scale(datum.x) + 1).attr('y1', 0).attr('y2', chart.innerHeight);
-          group_selection.append('text').attr('class', 'dataset__static__label').attr('fill', getColor(null)).attr('x', 0).attr('y', 0).attr('transform', "rotate(90) translate(5, -".concat(chart.xAxis.scale(datum.x) + 8, ")")).text(dataset.label);
+          _group_selection.append('line').attr('class', 'dataset__static__line').attr('clip-path', "url(#clip--".concat(chart.config.key, ")")).attr('stroke', getColor(null)).attr('x1', chart.xAxis.scale(datum.x)).attr('x2', chart.xAxis.scale(datum.x) + 1).attr('y1', 0).attr('y2', chart.innerHeight);
+          _group_selection.append('text').attr('class', 'dataset__static__label').attr('fill', getColor(null)).attr('x', 0).attr('y', 0).attr('transform', "rotate(90) translate(5, -".concat(chart.xAxis.scale(datum.x) + 8, ")")).text(dataset.label);
         }
         break;
       }
@@ -5970,13 +6021,13 @@ function drawDataset(selection, chart, dataset) {
       {
         var _datum = dataset.values[0];
         selection.selectAll(".dataset__area--".concat(dataset.key)).remove();
-        var _group_selection = selection.append('g').attr('class', "dataset__area dataset__area--".concat(dataset.key));
+        var _group_selection2 = selection.append('g').attr('class', "dataset__area dataset__area--".concat(dataset.key));
         if (_datum.hasOwnProperty('x1')) {
-          _group_selection.append('rect').attr('class', 'dataset__area__rect').attr('clip-path', "url(#clip--".concat(chart.config.key, ")")).attr('fill', getColor(null)).attr('x', chart.xAxis.scale(_datum.x1)).attr('y', 0).attr('width', chart.xAxis.scale(_datum.x2) - chart.xAxis.scale(_datum.x1)).attr('height', chart.innerHeight);
-          _group_selection.append('text').attr('class', 'dataset__area__label').attr('fill', Object(chroma_js__WEBPACK_IMPORTED_MODULE_0__["default"])(getColor(null)).darken(1).css()).attr('x', 0).attr('y', 0).attr('transform', "rotate(90) translate(5, -".concat(chart.xAxis.scale(_datum.x1) + 10, ")")).text(dataset.label);
+          _group_selection2.append('rect').attr('class', 'dataset__area__rect').attr('clip-path', "url(#clip--".concat(chart.config.key, ")")).attr('fill', getColor(null)).attr('x', chart.xAxis.scale(_datum.x1)).attr('y', 0).attr('width', chart.xAxis.scale(_datum.x2) - chart.xAxis.scale(_datum.x1)).attr('height', chart.innerHeight);
+          _group_selection2.append('text').attr('class', 'dataset__area__label').attr('fill', Object(chroma_js__WEBPACK_IMPORTED_MODULE_0__["default"])(getColor(null)).darken(1).css()).attr('x', 0).attr('y', 0).attr('transform', "rotate(90) translate(5, -".concat(chart.xAxis.scale(_datum.x1) + 10, ")")).text(dataset.label);
         } else {
-          _group_selection.append('rect').attr('class', 'dataset__area__rect').attr('clip-path', "url(#clip--".concat(chart.config.key, ")")).attr('fill', getColor(null)).attr('x', 0).attr('width', chart.innerWidth).attr('y', chart[yAxis].scale(_datum.y1)).attr('height', chart.innerHeight - chart[yAxis].scale(_datum.y2 - _datum.y1));
-          _group_selection.append('text').attr('class', 'dataset__area__label').attr('fill', Object(chroma_js__WEBPACK_IMPORTED_MODULE_0__["default"])(getColor(null)).darken(1).css()).attr('x', 10).attr('y', chart.innerHeight - chart[yAxis].scale(_datum.y2) - 6).text(dataset.label);
+          _group_selection2.append('rect').attr('class', 'dataset__area__rect').attr('clip-path', "url(#clip--".concat(chart.config.key, ")")).attr('fill', getColor(null)).attr('x', 0).attr('width', chart.innerWidth).attr('y', chart[yAxis].scale(_datum.y1)).attr('height', chart.innerHeight - chart[yAxis].scale(_datum.y2 - _datum.y1));
+          _group_selection2.append('text').attr('class', 'dataset__area__label').attr('fill', Object(chroma_js__WEBPACK_IMPORTED_MODULE_0__["default"])(getColor(null)).darken(1).css()).attr('x', 10).attr('y', chart.innerHeight - chart[yAxis].scale(_datum.y2) - 6).text(dataset.label);
         }
         break;
       }
@@ -17640,11 +17691,3434 @@ function divergingSqrt() {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "isoLines", function() { return isoLines; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "isoContours", function() { return isoLines; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "isoBands", function() { return isoBands; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "QuadTree", function() { return QuadTree; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "quadTree", function() { return QuadTree; });
+/*!
+* MarchingSquaresJS
+* version 1.3.3
+* https://github.com/RaumZeit/MarchingSquares.js
+*
+* @license GNU Affero General Public License.
+* Copyright (c) 2015-2019 Ronny Lorenz <ronny@tbi.univie.ac.at>
+*/
+
+
+/*
+ *  Compute the distance of a value 'v' from 'a' through linear interpolation
+ *  between the values of 'a' and 'b'
+ *
+ *  Note, that we assume that 'a' and 'b' have unit distance (i.e. 1)
+ */
+function linear(a, b, v) {
+  if (a < b)
+    return (v - a) / (b - a);
+
+  return (a - v) / (a - b);
+}
+
+
+/*
+ *  Compute the distance of a pair of values ('v0', 'v1') from 'a' through linear interpolation
+ *  between the values of 'a' and 'b'
+ *
+ *  This function assumes that exactly one value, 'v0' or 'v1', is actually located
+ *  between 'a' and 'b', and choses the right one automagically
+ *
+ *  Note, that we assume that 'a' and 'b' have unit distance (i.e. 1)
+ */
+function linear_ab(a, b, v0, v1) {
+  var tmp;
+
+  if (v0 > v1) {
+    tmp = v0;
+    v0  = v1;
+    v1  = tmp;
+  }
+
+  if (a < b) {
+    if (a < v0)
+      return (v0 - a) / (b - a);
+    else
+      return (v1 - a) / (b - a);
+  } else if (a > v1) {
+    return (a - v1) / (a - b);
+  }
+
+  return (a - v0) / (a - b);
+}
+
+
+/*
+ *  Compute the distance of a pair of values ('v0', 'v1') from 'a' through linear interpolation
+ *  between the values of 'a' and 'b'
+ *
+ *  This function automagically choses the value 'vN' that is closer to 'a'
+ *
+ *  Note, that we assume that 'a' and 'b' have unit distance (i.e. 1)
+ */
+function linear_a(a, b, minV, maxV) {
+  if (a < b)
+    return (minV - a) / (b - a);
+
+  return (a - maxV) / (a - b);
+}
+
+
+/*
+ *  Compute the distance of a pair of values ('v0', 'v1') from 'a' through linear interpolation
+ *  between the values of 'a' and 'b'
+ *
+ *  This function automagically choses the value 'vN' that is closer to 'b'
+ *
+ *  Note, that we assume that 'a' and 'b' have unit distance (i.e. 1)
+ */
+function linear_b(a, b, minV, maxV) {
+  if (a < b)
+    return (maxV - a) / (b - a);
+
+  return (a - minV) / (a - b);
+}
+
+function Options() {
+  /* Settings common to all implemented algorithms */
+  this.successCallback  = null;
+  this.verbose          = false;
+  this.polygons         = false;
+  this.polygons_full    = false;
+  this.linearRing       = true;
+  this.noQuadTree       = false;
+  this.noFrame          = false;
+}
+
+
+/* Compose settings specific to IsoBands algorithm */
+function isoBandOptions(userSettings) {
+  var i,
+    key,
+    val,
+    bandOptions,
+    optionKeys;
+
+  bandOptions   = new Options();
+  userSettings  = userSettings ? userSettings : {};
+  optionKeys    = Object.keys(bandOptions);
+
+  for(i = 0; i < optionKeys.length; i++) {
+    key = optionKeys[i];
+    val = userSettings[key];
+    if ((typeof val !== 'undefined') && (val !== null))
+      bandOptions[key] = val;
+  }
+
+  /* restore compatibility */
+  bandOptions.polygons_full  = !bandOptions.polygons;
+
+  /* add interpolation functions (not yet user customizable) */
+  bandOptions.interpolate   = linear_ab;
+  bandOptions.interpolate_a = linear_a;
+  bandOptions.interpolate_b = linear_b;
+
+  return bandOptions;
+}
+
+
+/* Compose settings specific to IsoLines algorithm */
+function isoLineOptions(userSettings) {
+  var i,
+    key,
+    val,
+    lineOptions,
+    optionKeys;
+
+  lineOptions   = new Options();
+  userSettings  = userSettings ? userSettings : {};
+  optionKeys    = Object.keys(lineOptions);
+
+  for(i = 0; i < optionKeys.length; i++) {
+    key = optionKeys[i];
+    val = userSettings[key];
+    if ((typeof val !== 'undefined') && (val !== null))
+      lineOptions[key] = val;
+  }
+
+  /* restore compatibility */
+  lineOptions.polygons_full  = !lineOptions.polygons;
+
+  /* add interpolation functions (not yet user customizable) */
+  lineOptions.interpolate   = linear;
+
+  return lineOptions;
+}
+
+function cell2Polygons(cell, x, y, settings) {
+  var polygons = [];
+
+  cell.polygons.forEach(function(p) {
+    p.forEach(function(pp) {
+      pp[0] += x;
+      pp[1] += y;
+    });
+
+    if (settings.linearRing)
+      p.push(p[0]);
+
+    polygons.push(p);
+  });
+
+  return polygons;
+}
+
+function entry_coordinate(x, y, mode, path) {
+  if (mode === 0) { /* down */
+    x += 1;
+    y += path[0][1];
+  } else if (mode === 1) { /* left */
+    x += path[0][0];
+  } else if (mode === 2) { /* up */
+    y += path[0][1];
+  } else if (mode === 3) { /* right */
+    x += path[0][0];
+    y += 1;
+  }
+
+  return [ x, y ];
+}
+
+
+function skip_coordinate(x, y, mode) {
+  if (mode === 0) { /* down */
+    x++;
+  } else if (mode === 1) ; else if (mode === 2) { /* up */
+    y++;
+  } else if (mode === 3) { /* right */
+    x++;
+    y++;
+  }
+
+  return [ x, y ];
+}
+
+
+function requireFrame(data, lowerBound, upperBound) {
+  var frameRequired,
+    cols,
+    rows,
+    i,
+    j;
+
+  frameRequired = true;
+  cols          = data[0].length;
+  rows          = data.length;
+
+  for (j = 0; j < rows; j++) {
+    if ((data[j][0] < lowerBound) ||
+        (data[j][0] > upperBound) ||
+        (data[j][cols - 1] < lowerBound) ||
+        (data[j][cols - 1] > upperBound)) {
+      frameRequired = false;
+      break;
+    }
+  }
+
+  if ((frameRequired) &&
+      ((data[rows - 1][0] < lowerBound) ||
+      (data[rows - 1][0] > upperBound) ||
+      (data[rows - 1][cols - 1] < lowerBound) ||
+      (data[rows - 1][cols - 1] > upperBound))) {
+    frameRequired = false;
+  }
+
+  if (frameRequired)
+    for (i = 0; i < cols - 1; i++) {
+      if ((data[0][i] < lowerBound) ||
+          (data[0][i] > upperBound) ||
+          (data[rows - 1][i] < lowerBound) ||
+          (data[rows - 1][i] > upperBound)) {
+        frameRequired = false;
+        break;
+      }
+    }
+
+
+  return frameRequired;
+}
+
+
+function requireLineFrame(data, threshold) {
+  var frameRequired,
+    cols,
+    rows,
+    i,
+    j;
+
+  frameRequired = true;
+  cols          = data[0].length;
+  rows          = data.length;
+
+  for (j = 0; j < rows; j++) {
+    if ((data[j][0] >= threshold) ||
+        (data[j][cols - 1] >= threshold)) {
+      frameRequired = false;
+      break;
+    }
+  }
+
+  if ((frameRequired) &&
+      ((data[rows - 1][0] >= threshold) ||
+      (data[rows - 1][cols - 1] >= threshold))) {
+    frameRequired = false;
+  }
+
+  if (frameRequired)
+    for (i = 0; i < cols - 1; i++) {
+      if ((data[0][i] >= threshold) ||
+          (data[rows - 1][i] > threshold)) {
+        frameRequired = false;
+        break;
+      }
+    }
+
+  return frameRequired;
+}
+
+
+function traceBandPaths(data, cellGrid, settings) {
+  var nextedge,
+    path,
+    e,
+    ee,
+    s,
+    ve,
+    enter,
+    x,
+    y,
+    finalized,
+    origin,
+    cc,
+    dir,
+    count,
+    point,
+    found_entry;
+
+  var polygons = [];
+  var rows = data.length - 1;
+  var cols = data[0].length - 1;
+
+  /*
+   * directions for out-of-grid moves are:
+   * 0 ... "down",
+   * 1 ... "left",
+   * 2 ... "up",
+   * 3 ... "right"
+   */
+  var valid_entries = [ ['rt', 'rb'], /* down */
+    ['br', 'bl'], /* left */
+    ['lb', 'lt'], /* up */
+    ['tl', 'tr']  /* right */
+  ];
+  var add_x         = [ 0, -1, 0, 1 ];
+  var add_y         = [ -1, 0, 1, 0 ];
+  var available_starts = [ 'bl', 'lb', 'lt', 'tl', 'tr', 'rt', 'rb', 'br' ];
+  var entry_dir     =  {
+    bl: 1, br: 1,
+    lb: 2, lt: 2,
+    tl: 3, tr: 3,
+    rt: 0, rb: 0
+  };
+
+  if (requireFrame(data, settings.minV, settings.maxV)) {
+    if (settings.linearRing)
+      polygons.push([ [0, 0], [0, rows], [cols, rows], [cols, 0], [0, 0] ]);
+    else
+      polygons.push([ [0, 0], [0, rows], [cols, rows], [cols, 0] ]);
+  }
+
+  /* finally, start tracing back first polygon(s) */
+  cellGrid.forEach(function(a, i) {
+    a.forEach(function(cell, j) {
+      nextedge = null;
+
+      /* trace paths for all available edges that go through this cell */
+      for (e = 0; e < 8; e++) {
+        nextedge = available_starts[e];
+
+        if (typeof cell.edges[nextedge] !== 'object')
+          continue;
+
+        /* start a new, full path */
+        path              = [];
+        ee                = cell.edges[nextedge];
+        enter             = nextedge;
+        x                 = i;
+        y                 = j;
+        finalized         = false;
+        origin            = [ i + ee.path[0][0], j + ee.path[0][1] ];
+
+        /* add start coordinate */
+        path.push(origin);
+
+        /* start traceback */
+        while (!finalized) {
+          cc = cellGrid[x][y];
+
+          if (typeof cc.edges[enter] !== 'object')
+            break;
+
+          ee = cc.edges[enter];
+
+          /* remove edge from cell */
+          delete cc.edges[enter];
+
+          /* add last point of edge to path arra, since we extend a polygon */
+          point = ee.path[1];
+          point[0] += x;
+          point[1] += y;
+          path.push(point);
+
+          enter = ee.move.enter;
+          x     = x + ee.move.x;
+          y     = y + ee.move.y;
+
+          /* handle out-of-grid moves */
+          if ((typeof cellGrid[x] === 'undefined') ||
+              (typeof cellGrid[x][y] === 'undefined')) {
+            dir   = 0;
+            count = 0;
+
+            if (x === cols) {
+              x--;
+              dir = 0;  /* move downwards */
+            } else if (x < 0) {
+              x++;
+              dir = 2;  /* move upwards */
+            } else if (y === rows) {
+              y--;
+              dir = 3;  /* move right */
+            } else if (y < 0) {
+              y++;
+              dir = 1;  /* move left */
+            } else {
+              throw new Error('Left the grid somewhere in the interior!');
+            }
+
+            if ((x === i) && (y === j) && (dir === entry_dir[nextedge])) {
+              finalized = true;
+              enter     = nextedge;
+              break;
+            }
+
+            while (1) {
+              found_entry = false;
+
+              if (count > 4)
+                throw new Error('Direction change counter overflow! This should never happen!');
+
+              if (!((typeof cellGrid[x] === 'undefined') ||
+                    (typeof cellGrid[x][y] === 'undefined'))) {
+                cc = cellGrid[x][y];
+
+                /* check for re-entry */
+                for (s = 0; s < valid_entries[dir].length; s++) {
+                  ve = valid_entries[dir][s];
+                  if (typeof cc.edges[ve] === 'object') {
+                    /* found re-entry */
+                    ee = cc.edges[ve];
+                    path.push(entry_coordinate(x, y, dir, ee.path));
+                    enter = ve;
+                    found_entry = true;
+                    break;
+                  }
+                }
+              }
+
+              if (found_entry) {
+                break;
+              } else {
+                path.push(skip_coordinate(x, y, dir));
+
+                x += add_x[dir];
+                y += add_y[dir];
+
+                /* change direction if we'e moved out of grid again */
+                if ((typeof cellGrid[x] === 'undefined') ||
+                    (typeof cellGrid[x][y] === 'undefined')) {
+                  if (((dir === 0) && (y < 0)) ||
+                      ((dir === 1) && (x < 0)) ||
+                      ((dir === 2) && (y === rows)) ||
+                      ((dir === 3) && (x === cols))) {
+                    x -= add_x[dir];
+                    y -= add_y[dir];
+
+                    dir = (dir + 1) % 4;
+                    count++;
+                  }
+                }
+
+                if ((x === i) && (y === j) && (dir === entry_dir[nextedge])) {
+                /* we are back where we started off, so finalize the polygon */
+                  finalized = true;
+                  enter     = nextedge;
+                  break;
+                }
+              }
+            }
+          }
+        }
+
+        if ((settings.linearRing) &&
+          ((path[path.length - 1][0] !== origin[0]) ||
+          (path[path.length - 1][1] !== origin[1])))
+          path.push(origin);
+
+        polygons.push(path);
+      } /* end forall entry sites */
+    }); /* end foreach i */
+  }); /* end foreach j */
+
+  return polygons;
+}
+
+
+function traceLinePaths(data, cellGrid, settings) {
+  var nextedge,
+    e,
+    ee,
+    cc,
+    path,
+    enter,
+    x,
+    y,
+    finalized,
+    origin,
+    point,
+    dir,
+    count,
+    found_entry,
+    ve;
+
+  var polygons = [];
+  var rows = data.length - 1;
+  var cols = data[0].length - 1;
+
+  /*
+   * directions for out-of-grid moves are:
+   * 0 ... "down",
+   * 1 ... "left",
+   * 2 ... "up",
+   * 3 ... "right"
+   */
+  var valid_entries = [ 'right',  /* down */
+    'bottom', /* left */
+    'left',   /* up */
+    'top'     /* right */
+  ];
+  var add_x         = [ 0, -1, 0, 1 ];
+  var add_y         = [ -1, 0, 1, 0 ];
+  var entry_dir     =  {
+    bottom: 1,
+    left: 2,
+    top: 3,
+    right: 0
+  };
+
+  /* first, detect whether we need any outer frame */
+  if (!settings.noFrame)
+    if (requireLineFrame(data, settings.threshold)) {
+      if (settings.linearRing)
+        polygons.push([ [0, 0], [0, rows], [cols, rows], [cols, 0], [0, 0] ]);
+      else
+        polygons.push([ [0, 0], [0, rows], [cols, rows], [cols, 0] ]);
+    }
+
+  /* finally, start tracing back first polygon(s) */
+
+  cellGrid.forEach(function(a, i) {
+    a.forEach(function(cell, j) {
+      nextedge = null;
+
+      /* trace paths for all available edges that go through this cell */
+      for (e = 0; e < 4; e++) {
+        nextedge = valid_entries[e];
+
+        if (typeof cell.edges[nextedge] !== 'object')
+          continue;
+
+        /* start a new, full path */
+        path              = [];
+        ee                = cell.edges[nextedge];
+        enter             = nextedge;
+        x                 = i;
+        y                 = j;
+        finalized         = false;
+        origin            = [ i + ee.path[0][0], j + ee.path[0][1] ];
+
+        /* add start coordinate */
+        path.push(origin);
+
+        /* start traceback */
+        while (!finalized) {
+          cc = cellGrid[x][y];
+
+          if (typeof cc.edges[enter] !== 'object')
+            break;
+
+          ee = cc.edges[enter];
+
+          /* remove edge from cell */
+          delete cc.edges[enter];
+
+          /* add last point of edge to path arra, since we extend a polygon */
+          point = ee.path[1];
+          point[0] += x;
+          point[1] += y;
+          path.push(point);
+
+          enter = ee.move.enter;
+          x     = x + ee.move.x;
+          y     = y + ee.move.y;
+
+          /* handle out-of-grid moves */
+          if ((typeof cellGrid[x] === 'undefined') ||
+              (typeof cellGrid[x][y] === 'undefined')) {
+
+            if (!settings.linearRing)
+              break;
+
+            dir   = 0;
+            count = 0;
+
+            if (x === cols) {
+              x--;
+              dir = 0;  /* move downwards */
+            } else if (x < 0) {
+              x++;
+              dir = 2;  /* move upwards */
+            } else if (y === rows) {
+              y--;
+              dir = 3;  /* move right */
+            } else if (y < 0) {
+              y++;
+              dir = 1;  /* move left */
+            }
+
+            if ((x === i) && (y === j) && (dir === entry_dir[nextedge])) {
+              finalized = true;
+              enter     = nextedge;
+              break;
+            }
+
+            while (1) {
+              found_entry = false;
+
+              if (count > 4)
+                throw new Error('Direction change counter overflow! This should never happen!');
+
+              if (!((typeof cellGrid[x] === 'undefined') ||
+                    (typeof cellGrid[x][y] === 'undefined'))) {
+                cc = cellGrid[x][y];
+
+                /* check for re-entry */
+                ve = valid_entries[dir];
+                if (typeof cc.edges[ve] === 'object') {
+                  /* found re-entry */
+                  ee = cc.edges[ve];
+                  path.push(entry_coordinate(x, y, dir, ee.path));
+                  enter = ve;
+                  found_entry = true;
+                  break;
+                }
+              }
+
+              if (found_entry) {
+                break;
+              } else {
+                path.push(skip_coordinate(x, y, dir));
+
+                x += add_x[dir];
+                y += add_y[dir];
+
+                /* change direction if we'e moved out of grid again */
+                if ((typeof cellGrid[x] === 'undefined') ||
+                  (typeof cellGrid[x][y] === 'undefined')) {
+                  if (((dir === 0) && (y < 0)) ||
+                      ((dir === 1) && (x < 0)) ||
+                      ((dir === 2) && (y === rows)) ||
+                      ((dir === 3) && (x === cols))) {
+                    x -= add_x[dir];
+                    y -= add_y[dir];
+
+                    dir = (dir + 1) % 4;
+                    count++;
+                  }
+                }
+
+                if ((x === i) && (y === j) && (dir === entry_dir[nextedge])) {
+                  /* we are back where we started off, so finalize the polygon */
+                  finalized = true;
+                  enter     = nextedge;
+                  break;
+                }
+              }
+            }
+          }
+        }
+
+        if ((settings.linearRing) &&
+            ((path[path.length - 1][0] !== origin[0]) ||
+            (path[path.length - 1][1] !== origin[1])))
+          path.push(origin);
+
+        polygons.push(path);
+      } /* end forall entry sites */
+    }); /* end foreach i */
+  }); /* end foreach j */
+
+  return polygons;
+}
+
+/* quadTree node constructor */
+function TreeNode(data, x, y, dx, dy) {
+  var dx_tmp = dx,
+    dy_tmp = dy,
+    msb_x  = 0,
+    msb_y  = 0;
+
+  /* left-bottom corner of current quadrant */
+  this.x = x;
+  this.y = y;
+
+  /* minimum value in subtree under this node */
+  this.lowerBound = null;
+  /* maximum value in subtree under this node */
+  this.upperBound = null;
+
+  /*
+   *  child nodes are layed out in the following way:
+   *
+   *  (x, y + 1) ---- (x + 1, y + 1)
+   *  |             |              |
+   *  |      D      |      C       |
+   *  |             |              |
+   *  |----------------------------|
+   *  |             |              |
+   *  |      A      |      B       |
+   *  |             |              |
+   *  (x, y) ------------ (x + 1, y)
+   */
+  this.childA = null;
+  this.childB = null;
+  this.childC = null;
+  this.childD = null;
+
+  if ((dx === 1) && (dy === 1)) {
+    /* do not further subdivision */
+    this.lowerBound = Math.min(
+      data[y][x],
+      data[y][x + 1],
+      data[y + 1][x + 1],
+      data[y + 1][x]
+    );
+    this.upperBound = Math.max(
+      data[y][x],
+      data[y][x + 1],
+      data[y + 1][x + 1],
+      data[y + 1][x]
+    );
+  } else {
+    /* get most significant bit from dx */
+    if (dx > 1) {
+      while (dx_tmp !== 0) {
+        dx_tmp = dx_tmp >> 1;
+        msb_x++;
+      }
+
+      if (dx === (1 << (msb_x - 1)))
+        msb_x--;
+
+      dx_tmp = 1 << (msb_x - 1);
+    }
+
+    /* get most significant bit from dx */
+    if (dy > 1) {
+      while (dy_tmp !== 0) {
+        dy_tmp = dy_tmp >> 1;
+        msb_y++;
+      }
+
+      if (dy === (1 << (msb_y - 1)))
+        msb_y--;
+
+      dy_tmp = 1 << (msb_y - 1);
+    }
+
+    this.childA = new TreeNode(data, x, y, dx_tmp, dy_tmp);
+    this.lowerBound = this.childA.lowerBound;
+    this.upperBound = this.childA.upperBound;
+
+    if (dx - dx_tmp > 0) {
+      this.childB = new TreeNode(data, x + dx_tmp, y, dx - dx_tmp, dy_tmp);
+      this.lowerBound = Math.min(this.lowerBound, this.childB.lowerBound);
+      this.upperBound = Math.max(this.upperBound, this.childB.upperBound);
+
+      if (dy - dy_tmp > 0) {
+        this.childC = new TreeNode(data, x + dx_tmp, y + dy_tmp, dx - dx_tmp, dy - dy_tmp);
+        this.lowerBound = Math.min(this.lowerBound, this.childC.lowerBound);
+        this.upperBound = Math.max(this.upperBound, this.childC.upperBound);
+      }
+    }
+
+    if (dy - dy_tmp > 0) {
+      this.childD = new TreeNode(data, x, y + dy_tmp, dx_tmp, dy - dy_tmp);
+      this.lowerBound = Math.min(this.lowerBound, this.childD.lowerBound);
+      this.upperBound = Math.max(this.upperBound, this.childD.upperBound);
+    }
+  }
+}
+
+
+/**
+ *  Retrieve a list of cells within a particular range of values by
+ *  recursivly traversing the quad tree to it's leaves.
+ *
+ *  @param  subsumed  If 'true' include all cells that are completely
+ *                    subsumed within the specified range. Otherwise,
+ *                    return only cells where at least one corner is
+ *                    outside the specified range.
+ *
+ *  @return   An array of objects 'o' where each object has exactly two
+ *            properties: 'o.x' and 'o.y' denoting the left-bottom corner
+ *            of the corresponding cell.
+ */
+TreeNode.prototype.cellsInBand = function(lowerBound, upperBound, subsumed) {
+  var cells = [];
+
+  subsumed = (typeof subsumed === 'undefined') ? true : subsumed;
+
+  if ((this.lowerBound > upperBound) || (this.upperBound < lowerBound))
+    return cells;
+
+  if (!(this.childA || this.childB || this.childC || this.childD)) {
+    if ((subsumed) ||
+        (this.lowerBound <= lowerBound) ||
+        (this.upperBound >= upperBound)) {
+      cells.push({
+        x: this.x,
+        y: this.y
+      });
+    }
+  } else {
+    if (this.childA)
+      cells = cells.concat(this.childA.cellsInBand(lowerBound, upperBound, subsumed));
+
+    if (this.childB)
+      cells = cells.concat(this.childB.cellsInBand(lowerBound, upperBound, subsumed));
+
+    if (this.childD)
+      cells = cells.concat(this.childD.cellsInBand(lowerBound, upperBound, subsumed));
+
+    if (this.childC)
+      cells = cells.concat(this.childC.cellsInBand(lowerBound, upperBound, subsumed));
+  }
+
+  return cells;
+};
+
+
+TreeNode.prototype.cellsBelowThreshold = function(threshold, subsumed) {
+  var cells = [];
+
+  subsumed = (typeof subsumed === 'undefined') ? true : subsumed;
+
+  if (this.lowerBound > threshold)
+    return cells;
+
+  if (!(this.childA || this.childB || this.childC || this.childD)) {
+    if ((subsumed) ||
+        (this.upperBound >= threshold)) {
+      cells.push({
+        x: this.x,
+        y: this.y
+      });
+    }
+  } else {
+    if (this.childA)
+      cells = cells.concat(this.childA.cellsBelowThreshold(threshold, subsumed));
+
+    if (this.childB)
+      cells = cells.concat(this.childB.cellsBelowThreshold(threshold, subsumed));
+
+    if (this.childD)
+      cells = cells.concat(this.childD.cellsBelowThreshold(threshold, subsumed));
+
+    if (this.childC)
+      cells = cells.concat(this.childC.cellsBelowThreshold(threshold, subsumed));
+  }
+
+  return cells;
+};
+
+
+/*
+ * Given a scalar field `data` construct a QuadTree
+ * to efficiently lookup those parts of the scalar
+ * field where values are within a particular
+ * range of [lowerbound, upperbound] limits.
+ */
+function QuadTree(data) {
+  var i, cols;
+
+  /* do some input checking */
+  if (!data)
+    throw new Error('data is required');
+
+  if (!Array.isArray(data) ||
+      !Array.isArray(data[0]))
+    throw new Error('data must be scalar field, i.e. array of arrays');
+
+  if (data.length < 2)
+    throw new Error('data must contain at least two rows');
+
+  /* check if we've got a regular grid */
+  cols = data[0].length;
+
+  if (cols < 2)
+    throw new Error('data must contain at least two columns');
+
+  for (i = 1; i < data.length; i++) {
+    if (!Array.isArray(data[i]))
+      throw new Error('Row ' + i + ' is not an array');
+
+    if (data[i].length != cols)
+      throw new Error('unequal row lengths detected, please provide a regular grid');
+  }
+
+  /* create pre-processing object */
+  this.data = data;
+  /* root node, i.e. entry to the data */
+  this.root = new TreeNode(data, 0, 0, data[0].length - 1, data.length - 1);
+}
+
+/* eslint no-console: ["error", { allow: ["log"] }] */
+
+
+/*
+ * Compute the iso lines for a scalar 2D field given
+ * a certain threshold by applying the Marching Squares
+ * Algorithm. The function returns a list of path coordinates
+ */
+
+function isoLines(input, threshold, options) {
+  var settings,
+    i,
+    j,
+    useQuadTree   = false,
+    multiLine     = false,
+    tree          = null,
+    root          = null,
+    data          = null,
+    cellGrid      = null,
+    linePolygons  = null,
+    ret           = [];
+
+  /* validation */
+  if (!input) throw new Error('data is required');
+  if (threshold === undefined || threshold === null) throw new Error('threshold is required');
+  if ((!!options) && (typeof options !== 'object')) throw new Error('options must be an object');
+
+  /* process options */
+  settings = isoLineOptions(options);
+
+  /* check for input data */
+  if (input instanceof QuadTree) {
+    tree = input;
+    root = input.root;
+    data = input.data;
+    if (!settings.noQuadTree)
+      useQuadTree = true;
+  } else if (Array.isArray(input) && Array.isArray(input[0])) {
+    data = input;
+  } else {
+    throw new Error('input is neither array of arrays nor object retrieved from \'QuadTree()\'');
+  }
+
+  /* check and prepare input threshold(s) */
+  if (Array.isArray(threshold)) {
+    multiLine = true;
+
+    /* activate QuadTree optimization if not explicitly forbidden by user settings */
+    if (!settings.noQuadTree)
+      useQuadTree = true;
+
+    /* check if all minV are numbers */
+    for (i = 0; i < threshold.length; i++)
+      if (isNaN(+threshold[i]))
+        throw new Error('threshold[' + i + '] is not a number');
+  } else {
+    if (isNaN(+threshold))
+      throw new Error('threshold must be a number or array of numbers');
+
+    threshold = [ threshold ];
+  }
+
+  /* create QuadTree root node if not already present */
+  if ((useQuadTree) && (!root)) {
+    tree = new QuadTree(data);
+    root = tree.root;
+    data = tree.data;
+  }
+
+  if (settings.verbose) {
+    if(settings.polygons)
+      console.log('MarchingSquaresJS-isoLines: returning single lines (polygons) for each grid cell');
+    else
+      console.log('MarchingSquaresJS-isoLines: returning line paths (polygons) for entire data grid');
+
+    if (multiLine)
+      console.log('MarchingSquaresJS-isoLines: multiple lines requested, returning array of line paths instead of lines for a single threshold');
+  }
+
+  /* Done with all input validation, now let's start computing stuff */
+
+  /* loop over all threhsold values */
+  threshold.forEach(function(t, i) {
+    linePolygons = [];
+
+    /* store bounds for current computation in settings object */
+    settings.threshold = t;
+
+    if(settings.verbose)
+      console.log('MarchingSquaresJS-isoLines: computing iso lines for threshold ' + t);
+
+    if (settings.polygons) {
+      /* compose list of polygons for each single cell */
+      if (useQuadTree) {
+        /* go through list of cells retrieved from QuadTree */
+        root
+          .cellsBelowThreshold(settings.threshold, true)
+          .forEach(function(c) {
+            linePolygons  = linePolygons.concat(
+              cell2Polygons(
+                prepareCell(data,
+                  c.x,
+                  c.y,
+                  settings),
+                c.x,
+                c.y,
+                settings
+              ));
+          });
+      } else {
+        /* go through entire array of input data */
+        for (j = 0; j < data.length - 1; ++j) {
+          for (i = 0; i < data[0].length - 1; ++i)
+            linePolygons  = linePolygons.concat(
+              cell2Polygons(
+                prepareCell(data,
+                  i,
+                  j,
+                  settings),
+                i,
+                j,
+                settings
+              ));
+        }
+      }
+    } else {
+      /* sparse grid of input data cells */
+      cellGrid = [];
+      for (i = 0; i < data[0].length - 1; ++i)
+        cellGrid[i] = [];
+
+      /* compose list of polygons for entire input grid */
+      if (useQuadTree) {
+        /* collect the cells */
+        root
+          .cellsBelowThreshold(settings.threshold, false)
+          .forEach(function(c) {
+            cellGrid[c.x][c.y] = prepareCell(data,
+              c.x,
+              c.y,
+              settings);
+          });
+      } else {
+        /* prepare cells */
+        for (i = 0; i < data[0].length - 1; ++i) {
+          for (j = 0; j < data.length - 1; ++j) {
+            cellGrid[i][j]  = prepareCell(data,
+              i,
+              j,
+              settings);
+          }
+        }
+      }
+
+      linePolygons = traceLinePaths(data, cellGrid, settings);
+    }
+
+    /* finally, add polygons to output array */
+    if (multiLine)
+      ret.push(linePolygons);
+    else
+      ret = linePolygons;
+
+    if(typeof settings.successCallback === 'function')
+      settings.successCallback(ret, t);
+
+  });
+
+  return ret;
+}
+
+/*
+ * Thats all for the public interface, below follows the actual
+ * implementation
+ */
+
+/*
+ * ################################
+ * Isocontour implementation below
+ * ################################
+ */
+
+function prepareCell(grid, x, y, settings) {
+  var left,
+    right,
+    top,
+    bottom,
+    average,
+    cell;
+
+  var cval      = 0;
+  var x3        = grid[y + 1][x];
+  var x2        = grid[y + 1][x + 1];
+  var x1        = grid[y][x + 1];
+  var x0        = grid[y][x];
+  var threshold = settings.threshold;
+
+  /*
+   * Note that missing data within the grid will result
+   * in horribly failing to trace full polygon paths
+   */
+  if(isNaN(x0) || isNaN(x1) || isNaN(x2) || isNaN(x3)) {
+    return;
+  }
+
+  /*
+   * Here we detect the type of the cell
+   *
+   * x3 ---- x2
+   * |      |
+   * |      |
+   * x0 ---- x1
+   *
+   * with edge points
+   *
+   * x0 = (x,y),
+   * x1 = (x + 1, y),
+   * x2 = (x + 1, y + 1), and
+   * x3 = (x, y + 1)
+   *
+   * and compute the polygon intersections with the edges
+   * of the cell. Each edge value may be (i) smaller, or (ii)
+   * greater or equal to the iso line threshold. We encode
+   * this property using 1 bit of information, where
+   *
+   * 0 ... below,
+   * 1 ... above or equal
+   *
+   * Then we store the cells value as vector
+   *
+   * cval = (x0, x1, x2, x3)
+   *
+   * where x0 is the least significant bit (0th),
+   * x1 the 2nd bit, and so on. This essentially
+   * enables us to work with a single integer number
+   */
+
+  cval |= ((x3 >= threshold) ? 8 : 0);
+  cval |= ((x2 >= threshold) ? 4 : 0);
+  cval |= ((x1 >= threshold) ? 2 : 0);
+  cval |= ((x0 >= threshold) ? 1 : 0);
+
+  /* make sure cval is a number */
+  cval = +cval;
+
+  /* compose the cell object */
+  cell = {
+    cval:         cval,
+    polygons:     [],
+    edges:        {},
+    x0:           x0,
+    x1:           x1,
+    x2:           x2,
+    x3:           x3
+  };
+
+  /*
+   * Compute interpolated intersections of the polygon(s)
+   * with the cell borders and (i) add edges for polygon
+   * trace-back, or (ii) a list of small closed polygons
+   */
+  switch (cval) {
+  case 0:
+    if (settings.polygons)
+      cell.polygons.push([ [0, 0], [0, 1], [1, 1], [1, 0] ]);
+
+    break;
+
+  case 15:
+    /* cell is outside (above) threshold, no polygons */
+    break;
+
+  case 14: /* 1110 */
+    left    = settings.interpolate(x0, x3, threshold);
+    bottom  = settings.interpolate(x0, x1, threshold);
+
+    if (settings.polygons_full) {
+      cell.edges.left = {
+        path: [ [0, left], [bottom, 0] ],
+        move: {
+          x:      0,
+          y:      -1,
+          enter:  'top'
+        }
+      };
+    }
+
+    if (settings.polygons)
+      cell.polygons.push([ [0, 0], [0, left], [bottom, 0] ]);
+
+    break;
+
+  case 13: /* 1101 */
+    bottom  = settings.interpolate(x0, x1, threshold);
+    right   = settings.interpolate(x1, x2, threshold);
+
+    if (settings.polygons_full) {
+      cell.edges.bottom = {
+        path: [ [bottom, 0], [1, right] ],
+        move: {
+          x:      1,
+          y:      0,
+          enter:  'left'
+        }
+      };
+    }
+
+    if (settings.polygons)
+      cell.polygons.push([ [bottom, 0], [1, right], [1, 0] ]);
+
+    break;
+
+  case 11: /* 1011 */
+    right = settings.interpolate(x1, x2, threshold);
+    top   = settings.interpolate(x3, x2, threshold);
+
+    if (settings.polygons_full) {
+      cell.edges.right = {
+        path: [ [1, right], [top, 1] ],
+        move: {
+          x:      0,
+          y:      1,
+          enter:  'bottom'
+        }
+      };
+    }
+
+    if (settings.polygons)
+      cell.polygons.push([ [1, right], [top, 1], [1, 1] ]);
+
+    break;
+
+  case 7: /* 0111 */
+    left  = settings.interpolate(x0, x3, threshold);
+    top   = settings.interpolate(x3, x2, threshold);
+
+    if (settings.polygons_full) {
+      cell.edges.top = {
+        path: [ [top, 1], [0, left] ],
+        move: {
+          x:      -1,
+          y:      0,
+          enter:  'right'
+        }
+      };
+    }
+
+    if (settings.polygons)
+      cell.polygons.push([ [top, 1], [0, left], [0, 1] ]);
+
+    break;
+
+  case 1: /* 0001 */
+    left    = settings.interpolate(x0, x3, threshold);
+    bottom  = settings.interpolate(x0, x1, threshold);
+
+    if (settings.polygons_full) {
+      cell.edges.bottom = {
+        path: [ [bottom, 0], [0, left] ],
+        move: {
+          x:      -1,
+          y:      0,
+          enter:  'right'
+        }
+      };
+    }
+
+    if (settings.polygons)
+      cell.polygons.push([ [bottom, 0], [0, left], [0, 1], [1, 1], [1, 0] ]);
+
+    break;
+
+  case 2: /* 0010 */
+    bottom  = settings.interpolate(x0, x1, threshold);
+    right   = settings.interpolate(x1, x2, threshold);
+
+    if (settings.polygons_full) {
+      cell.edges.right = {
+        path: [ [1, right], [bottom, 0] ],
+        move: {
+          x:      0,
+          y:      -1,
+          enter:  'top'
+        }
+      };
+    }
+
+    if (settings.polygons)
+      cell.polygons.push([ [0, 0], [0, 1], [1, 1], [1, right], [bottom, 0] ]);
+
+    break;
+
+  case 4: /* 0100 */
+    right = settings.interpolate(x1, x2, threshold);
+    top   = settings.interpolate(x3, x2, threshold);
+
+    if (settings.polygons_full) {
+      cell.edges.top = {
+        path: [ [top, 1], [1, right] ],
+        move: {
+          x:      1,
+          y:      0,
+          enter:  'left'
+        }
+      };
+    }
+
+    if (settings.polygons)
+      cell.polygons.push([ [0, 0], [0, 1], [top, 1], [1, right], [1, 0] ]);
+
+    break;
+
+  case 8: /* 1000 */
+    left  = settings.interpolate(x0, x3, threshold);
+    top   = settings.interpolate(x3, x2, threshold);
+
+    if (settings.polygons_full) {
+      cell.edges.left = {
+        path: [ [0, left], [top, 1] ],
+        move: {
+          x:      0,
+          y:      1,
+          enter:  'bottom'
+        }
+      };
+    }
+
+    if (settings.polygons)
+      cell.polygons.push([ [0, 0], [0, left], [top, 1], [1, 1], [1, 0] ]);
+
+    break;
+
+  case 12: /* 1100 */
+    left  = settings.interpolate(x0, x3, threshold);
+    right = settings.interpolate(x1, x2, threshold);
+
+    if (settings.polygons_full) {
+      cell.edges.left = {
+        path: [ [0, left], [1, right] ],
+        move: {
+          x:      1,
+          y:      0,
+          enter:  'left'
+        }
+      };
+    }
+
+    if (settings.polygons)
+      cell.polygons.push([ [0, 0], [0, left], [1, right], [1, 0] ]);
+
+    break;
+
+  case 9: /* 1001 */
+    bottom  = settings.interpolate(x0, x1, threshold);
+    top     = settings.interpolate(x3, x2, threshold);
+
+    if (settings.polygons_full) {
+      cell.edges.bottom = {
+        path: [ [bottom, 0], [top, 1] ],
+        move: {
+          x:      0,
+          y:      1,
+          enter:  'bottom'
+        }
+      };
+    }
+
+    if (settings.polygons)
+      cell.polygons.push([ [bottom, 0], [top, 1], [1, 1], [1, 0] ]);
+
+    break;
+
+  case 3: /* 0011 */
+    left  = settings.interpolate(x0, x3, threshold);
+    right = settings.interpolate(x1, x2, threshold);
+
+    if (settings.polygons_full) {
+      cell.edges.right = {
+        path: [ [1, right], [0, left] ],
+        move: {
+          x:      -1,
+          y:      0,
+          enter:  'right'
+        }
+      };
+    }
+
+    if (settings.polygons)
+      cell.polygons.push([ [0, left], [0, 1], [1, 1], [1, right] ]);
+
+    break;
+
+  case 6: /* 0110 */
+    bottom  = settings.interpolate(x0, x1, threshold);
+    top     = settings.interpolate(x3, x2, threshold);
+
+    if (settings.polygons_full) {
+      cell.edges.top = {
+        path: [ [top, 1], [bottom, 0] ],
+        move: {
+          x:      0,
+          y:      -1,
+          enter:  'top'
+        }
+      };
+    }
+
+    if (settings.polygons)
+      cell.polygons.push([ [0, 0], [0, 1], [top, 1], [bottom, 0] ]);
+
+    break;
+
+  case 10: /* 1010 */
+    left    = settings.interpolate(x0, x3, threshold);
+    right   = settings.interpolate(x1, x2, threshold);
+    bottom  = settings.interpolate(x0, x1, threshold);
+    top     = settings.interpolate(x3, x2, threshold);
+    average = (x0 + x1 + x2 + x3) / 4;
+
+    if (settings.polygons_full) {
+      if (average < threshold) {
+        cell.edges.left = {
+          path: [ [0, left], [top, 1] ],
+          move: {
+            x:      0,
+            y:      1,
+            enter:  'bottom'
+          }
+        };
+        cell.edges.right = {
+          path: [ [1, right], [bottom, 0] ],
+          move: {
+            x:      0,
+            y:      -1,
+            enter:  'top'
+          }
+        };
+      } else {
+        cell.edges.right = {
+          path: [ [1, right], [top, 1] ],
+          move: {
+            x:      0,
+            y:      1,
+            enter:  'bottom'
+          }
+        };
+        cell.edges.left = {
+          path: [ [0, left], [bottom, 0] ],
+          move: {
+            x:      0,
+            y:      -1,
+            enter:  'top'
+          }
+        };
+      }
+    }
+
+    if (settings.polygons) {
+      if (average < threshold) {
+        cell.polygons.push([ [0, 0], [0, left], [top, 1], [1, 1], [1, right], [bottom, 0] ]);
+      } else {
+        cell.polygons.push([ [0, 0], [0, left], [bottom, 0] ]);
+        cell.polygons.push([ [top, 1], [1, 1], [1, right] ]);
+      }
+    }
+
+    break;
+
+  case 5: /* 0101 */
+    left    = settings.interpolate(x0, x3, threshold);
+    right   = settings.interpolate(x1, x2, threshold);
+    bottom  = settings.interpolate(x0, x1, threshold);
+    top     = settings.interpolate(x3, x2, threshold);
+    average = (x0 + x1 + x2 + x3) / 4;
+
+    if (settings.polygons_full) {
+      if (average < threshold) {
+        cell.edges.bottom = {
+          path: [ [bottom, 0], [0, left] ],
+          move: {
+            x:      -1,
+            y:      0,
+            enter:  'right'
+          }
+        };
+        cell.edges.top = {
+          path: [ [top, 1], [1, right] ],
+          move: {
+            x:      1,
+            y:      0,
+            enter:  'left'
+          }
+        };
+      } else {
+        cell.edges.top = {
+          path: [ [top, 1], [0, left] ],
+          move: {
+            x:      -1,
+            y:      0,
+            enter:  'right'
+          }
+        };
+        cell.edges.bottom = {
+          path: [ [bottom, 0], [1, right] ],
+          move: {
+            x:      1,
+            y:      0,
+            enter:  'left'
+          }
+        };
+      }
+    }
+
+    if (settings.polygons) {
+      if (average < threshold) {
+        cell.polygons.push([ [0, left], [0, 1], [top, 1], [1, right], [1, 0], [bottom, 0] ]);
+      } else {
+        cell.polygons.push([ [0, left], [0, 1], [top, 1] ]);
+        cell.polygons.push([ [bottom, 0], [1, right], [1, 0] ]);
+      }
+    }
+
+    break;
+  }
+
+  return cell;
+}
+
+/* eslint no-console: ["error", { allow: ["log"] }] */
+
+
+/*
+ * lookup table to generate polygon paths or edges required to
+ * trace the full polygon(s)
+ */
+var shapeCoordinates = {
+  square:       function(cell, x0, x1, x2, x3, opt) {
+    if (opt.polygons)
+      cell.polygons.push([ [0,0], [0, 1], [1, 1], [1, 0] ]);
+  },
+
+  triangle_bl:  function(cell, x0, x1, x2, x3, opt) {
+    var bottomleft = opt.interpolate(x0, x1, opt.minV, opt.maxV);
+    var leftbottom = opt.interpolate(x0, x3, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.lb = {
+        path: [ [0, leftbottom], [bottomleft, 0] ],
+        move: {
+          x:      0,
+          y:      -1,
+          enter:  'tl'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [0, leftbottom], [bottomleft, 0], [0, 0] ]);
+  },
+
+  triangle_br:  function(cell, x0, x1, x2, x3, opt) {
+    var bottomright = opt.interpolate(x0, x1, opt.minV, opt.maxV);
+    var rightbottom = opt.interpolate(x1, x2, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.br = {
+        path: [ [bottomright, 0], [1, rightbottom] ],
+        move: {
+          x:      1,
+          y:      0,
+          enter:  'lb'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [bottomright, 0], [1, rightbottom], [1, 0] ]);
+  },
+
+  triangle_tr:  function(cell, x0, x1, x2, x3, opt) {
+    var righttop = opt.interpolate(x1, x2, opt.minV, opt.maxV);
+    var topright = opt.interpolate(x3, x2, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.rt = {
+        path: [ [1, righttop], [topright, 1] ],
+        move: {
+          x:      0,
+          y:      1,
+          enter:  'br'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [1, righttop], [topright, 1], [1, 1] ]);
+  },
+
+  triangle_tl:  function(cell, x0, x1, x2, x3, opt) {
+    var topleft = opt.interpolate(x3, x2, opt.minV, opt.maxV);
+    var lefttop = opt.interpolate(x0, x3, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.tl = {
+        path: [ [topleft, 1], [0, lefttop] ],
+        move: {
+          x:      -1,
+          y:      0,
+          enter:  'rt'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [0, lefttop], [0, 1], [topleft, 1] ]);
+  },
+
+  tetragon_t:   function(cell, x0, x1, x2, x3, opt) {
+    var righttop  = opt.interpolate(x1, x2, opt.minV, opt.maxV);
+    var lefttop   = opt.interpolate(x0, x3, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.rt = {
+        path: [ [1, righttop], [0, lefttop] ],
+        move: {
+          x:      -1,
+          y:      0,
+          enter:  'rt'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [0, lefttop], [0, 1], [1, 1], [1, righttop] ]);
+  },
+
+  tetragon_r:   function(cell, x0, x1, x2, x3, opt) {
+    var bottomright = opt.interpolate(x0, x1, opt.minV, opt.maxV);
+    var topright    = opt.interpolate(x3, x2, opt.minV, opt.maxV);
+    if (opt.polygons_full) {
+      cell.edges.br = {
+        path: [ [bottomright, 0], [topright, 1] ],
+        move: {
+          x:      0,
+          y:      1,
+          enter:  'br'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [bottomright, 0], [topright, 1], [1, 1], [1, 0] ]);
+  },
+
+  tetragon_b:   function(cell, x0, x1, x2, x3, opt) {
+    var leftbottom  = opt.interpolate(x0, x3, opt.minV, opt.maxV);
+    var rightbottom = opt.interpolate(x1, x2, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.lb = {
+        path: [ [0, leftbottom], [1, rightbottom] ],
+        move: {
+          x:      1,
+          y:      0,
+          enter:  'lb'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [0, 0], [0, leftbottom], [1, rightbottom], [1, 0] ]);
+  },
+
+  tetragon_l:   function(cell, x0, x1, x2, x3, opt) {
+    var topleft     = opt.interpolate(x3, x2, opt.minV, opt.maxV);
+    var bottomleft  = opt.interpolate(x0, x1, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.tl = {
+        path: [ [topleft, 1], [bottomleft, 0] ],
+        move: {
+          x:      0,
+          y:      -1,
+          enter:  'tl'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [0, 0], [0, 1], [topleft, 1], [bottomleft, 0] ]);
+  },
+
+  tetragon_bl:  function(cell, x0, x1, x2, x3, opt) {
+    var bottomleft  = opt.interpolate_a(x0, x1, opt.minV, opt.maxV);
+    var bottomright = opt.interpolate_b(x0, x1, opt.minV, opt.maxV);
+    var leftbottom  = opt.interpolate_a(x0, x3, opt.minV, opt.maxV);
+    var lefttop     = opt.interpolate_b(x0, x3, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.bl = {
+        path: [ [bottomleft, 0], [0, leftbottom] ],
+        move: {
+          x:      -1,
+          y:      0,
+          enter:  'rb'
+        }
+      };
+      cell.edges.lt = {
+        path: [ [0, lefttop], [bottomright, 0] ],
+        move: {
+          x:      0,
+          y:      -1,
+          enter:  'tr'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [bottomleft, 0], [0, leftbottom], [0, lefttop], [bottomright, 0] ]);
+  },
+
+  tetragon_br:  function(cell, x0, x1, x2, x3, opt) {
+    var bottomleft  = opt.interpolate_a(x0, x1, opt.minV, opt.maxV);
+    var bottomright = opt.interpolate_b(x0, x1, opt.minV, opt.maxV);
+    var rightbottom = opt.interpolate_a(x1, x2, opt.minV, opt.maxV);
+    var righttop    = opt.interpolate_b(x1, x2, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.bl = {
+        path: [ [bottomleft, 0], [1, righttop] ],
+        move: {
+          x: 1,
+          y: 0,
+          enter: 'lt'
+        }
+      };
+      cell.edges.rb = {
+        path: [ [1, rightbottom], [bottomright, 0] ],
+        move: {
+          x: 0,
+          y: -1,
+          enter: 'tr'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [bottomleft, 0], [1, righttop], [1, rightbottom], [bottomright, 0] ]);
+  },
+
+  tetragon_tr:  function(cell, x0, x1, x2, x3, opt) {
+    var topleft     = opt.interpolate_a(x3, x2, opt.minV, opt.maxV);
+    var topright    = opt.interpolate_b(x3, x2, opt.minV, opt.maxV);
+    var righttop    = opt.interpolate_b(x1, x2, opt.minV, opt.maxV);
+    var rightbottom = opt.interpolate_a(x1, x2, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.rb = {
+        path: [ [1, rightbottom], [topleft, 1] ],
+        move: {
+          x: 0,
+          y: 1,
+          enter: 'bl'
+        }
+      };
+      cell.edges.tr = {
+        path: [ [topright, 1], [1, righttop] ],
+        move: {
+          x: 1,
+          y: 0,
+          enter: 'lt'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [1, rightbottom], [topleft, 1], [topright, 1], [1, righttop] ]);
+  },
+
+  tetragon_tl:  function(cell, x0, x1, x2, x3, opt) {
+    var topleft     = opt.interpolate_a(x3, x2, opt.minV, opt.maxV);
+    var topright    = opt.interpolate_b(x3, x2, opt.minV, opt.maxV);
+    var lefttop     = opt.interpolate_b(x0, x3, opt.minV, opt.maxV);
+    var leftbottom  = opt.interpolate_a(x0, x3, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.tr = {
+        path: [ [topright, 1], [0, leftbottom] ],
+        move: {
+          x:      -1,
+          y:      0,
+          enter:  'rb'
+        }
+      };
+      cell.edges.lt = {
+        path: [ [0, lefttop], [topleft, 1] ],
+        move: {
+          x:      0,
+          y:      1,
+          enter:  'bl'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [topright, 1], [0, leftbottom], [0, lefttop], [topleft, 1] ]);
+  },
+
+  tetragon_lr:  function(cell, x0, x1, x2, x3, opt) {
+    var leftbottom  = opt.interpolate_a(x0, x3, opt.minV, opt.maxV);
+    var lefttop     = opt.interpolate_b(x0, x3, opt.minV, opt.maxV);
+    var righttop    = opt.interpolate_b(x1, x2, opt.minV, opt.maxV);
+    var rightbottom = opt.interpolate_a(x1, x2, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.lt = {
+        path: [ [0, lefttop], [1, righttop] ],
+        move: {
+          x:      1,
+          y:      0,
+          enter:  'lt'
+        }
+      };
+      cell.edges.rb = {
+        path: [ [1, rightbottom], [0, leftbottom] ],
+        move: {
+          x:      -1,
+          y:      0,
+          enter:  'rb'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [0, leftbottom], [0, lefttop], [1, righttop], [1, rightbottom] ]);
+  },
+
+  tetragon_tb:  function(cell, x0, x1, x2, x3, opt) {
+    var topleft     = opt.interpolate_a(x3, x2, opt.minV, opt.maxV);
+    var topright    = opt.interpolate_b(x3, x2, opt.minV, opt.maxV);
+    var bottomright = opt.interpolate_b(x0, x1, opt.minV, opt.maxV);
+    var bottomleft  = opt.interpolate_a(x0, x1, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.tr =  {
+        path: [ [topright, 1], [bottomright, 0] ],
+        move: {
+          x:      0,
+          y:      -1,
+          enter:  'tr'
+        }
+      };
+      cell.edges.bl = {
+        path: [ [bottomleft, 0], [topleft, 1] ],
+        move: {
+          x:      0,
+          y:      1,
+          enter:  'bl'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [bottomleft, 0], [topleft, 1], [topright, 1], [bottomright, 0] ]);
+  },
+
+  pentagon_tr:  function(cell, x0, x1, x2, x3, opt) {
+    var topleft     = opt.interpolate(x3, x2, opt.minV, opt.maxV);
+    var rightbottom = opt.interpolate(x1, x2, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.tl = {
+        path: [[topleft, 1], [1, rightbottom]],
+        move: {
+          x:      1,
+          y:      0,
+          enter:  'lb'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [0, 0], [0, 1], [topleft, 1], [1, rightbottom], [1, 0] ]);
+  },
+
+  pentagon_tl:  function(cell, x0, x1, x2, x3, opt) {
+    var leftbottom  = opt.interpolate(x0, x3, opt.minV, opt.maxV);
+    var topright    = opt.interpolate(x3, x2, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.lb = {
+        path: [ [0, leftbottom], [topright, 1] ],
+        move: {
+          x:      0,
+          y:      1,
+          enter:  'br'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [0, 0], [0, leftbottom], [topright, 1], [1, 1], [1, 0] ]);
+  },
+
+  pentagon_br:  function(cell, x0, x1, x2, x3, opt) {
+    var bottomleft  = opt.interpolate(x0, x1, opt.minV, opt.maxV);
+    var righttop    = opt.interpolate(x1, x2, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.rt = {
+        path: [ [1, righttop], [bottomleft, 0] ],
+        move: {
+          x:      0,
+          y:      -1,
+          enter:  'tl'
+        }
+      };
+    }
+    if (opt.polygons)
+      cell.polygons.push([ [0, 0], [0, 1], [1, 1], [1, righttop], [bottomleft, 0] ]);
+  },
+
+  pentagon_bl:  function(cell, x0, x1, x2, x3, opt) {
+    var lefttop     = opt.interpolate(x0, x3, opt.minV, opt.maxV);
+    var bottomright = opt.interpolate(x0, x1, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.br = {
+        path: [ [bottomright, 0], [0, lefttop] ],
+        move: {
+          x:      -1,
+          y:      0,
+          enter:  'rt'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [0, lefttop], [0, 1], [1, 1], [1, 0], [bottomright, 0] ]);
+  },
+
+  pentagon_tr_rl: function(cell, x0, x1, x2, x3, opt) {
+    var lefttop     = opt.interpolate(x0, x3, opt.minV, opt.maxV);
+    var topleft     = opt.interpolate(x3, x2, opt.minV, opt.maxV);
+    var righttop    = opt.interpolate_b(x1, x2, opt.minV, opt.maxV);
+    var rightbottom = opt.interpolate_a(x1, x2, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.tl = {
+        path: [ [topleft, 1], [1, righttop] ],
+        move: {
+          x:      1,
+          y:      0,
+          enter:  'lt'
+        }
+      };
+      cell.edges.rb = {
+        path: [ [1, rightbottom], [0, lefttop] ],
+        move: {
+          x:      -1,
+          y:      0,
+          enter:  'rt'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [0, lefttop], [0, 1], [topleft, 1], [1, righttop], [1, rightbottom] ]);
+  },
+
+  pentagon_rb_bt: function(cell, x0, x1, x2, x3, opt) {
+    var righttop    = opt.interpolate(x1, x2, opt.minV, opt.maxV);
+    var bottomright = opt.interpolate_b(x0, x1, opt.minV, opt.maxV);
+    var bottomleft  = opt.interpolate_a(x0, x1, opt.minV, opt.maxV);
+    var topright    = opt.interpolate(x3, x2, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.rt = {
+        path: [ [1, righttop], [bottomright, 0] ],
+        move: {
+          x:      0,
+          y:      -1,
+          enter:  'tr'
+        }
+      };
+      cell.edges.bl = {
+        path: [ [bottomleft, 0], [topright, 1] ],
+        move: {
+          x:      0,
+          y:      1,
+          enter:  'br'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [topright, 1], [1, 1], [1, righttop], [bottomright, 0], [bottomleft, 0] ]);
+  },
+
+  pentagon_bl_lr: function(cell, x0, x1, x2, x3, opt) {
+    var bottomright = opt.interpolate(x0, x1, opt.minV, opt.maxV);
+    var leftbottom  = opt.interpolate_a(x0, x3, opt.minV, opt.maxV);
+    var lefttop     = opt.interpolate_b(x0, x3, opt.minV, opt.maxV);
+    var rightbottom = opt.interpolate(x1, x2, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.br = {
+        path: [ [bottomright, 0], [0, leftbottom] ],
+        move: {
+          x:      -1,
+          y:      0,
+          enter:  'rb'
+        }
+      };
+      cell.edges.lt = {
+        path: [ [0, lefttop], [1, rightbottom] ],
+        move: {
+          x:      1,
+          y:      0,
+          enter:  'lb'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [bottomright, 0], [0, leftbottom], [0, lefttop], [1, rightbottom], [1, 0] ]);
+  },
+
+  pentagon_lt_tb: function(cell, x0, x1, x2, x3, opt) {
+    var leftbottom  = opt.interpolate(x0, x3, opt.minV, opt.maxV);
+    var topleft     = opt.interpolate_a(x3, x2, opt.minV, opt.maxV);
+    var topright    = opt.interpolate_b(x3, x2, opt.minV, opt.maxV);
+    var bottomleft  = opt.interpolate(x0, x1, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.lb = {
+        path: [ [0, leftbottom], [topleft, 1] ],
+        move: {
+          x:      0,
+          y:      1,
+          enter:  'bl'
+        }
+      };
+      cell.edges.tr = {
+        path: [ [topright, 1], [bottomleft, 0] ],
+        move: {
+          x:      0,
+          y:      -1,
+          enter:  'tl'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [0, 0], [0, leftbottom], [topleft, 1], [topright, 1], [bottomleft, 0] ]);
+  },
+
+  pentagon_bl_tb: function(cell, x0, x1, x2, x3, opt) {
+    var lefttop     = opt.interpolate(x0, x3, opt.minV, opt.maxV);
+    var topleft     = opt.interpolate(x3, x2, opt.minV, opt.maxV);
+    var bottomright = opt.interpolate_b(x0, x1, opt.minV, opt.maxV);
+    var bottomleft  = opt.interpolate_a(x0, x1, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.bl = {
+        path: [ [bottomleft, 0], [0, lefttop] ],
+        move: {
+          x:      -1,
+          y:      0,
+          enter:  'rt'
+        }
+      };
+      cell.edges.tl = {
+        path: [ [ topleft, 1], [bottomright, 0] ],
+        move: {
+          x:      0,
+          y:      -1,
+          enter:  'tr'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [0, lefttop], [0, 1], [topleft, 1], [bottomright, 0], [bottomleft, 0] ]);
+  },
+
+  pentagon_lt_rl: function(cell, x0, x1, x2, x3, opt) {
+    var leftbottom  = opt.interpolate_a(x0, x3, opt.minV, opt.maxV);
+    var lefttop     = opt.interpolate_b(x0, x3, opt.minV, opt.maxV);
+    var topright    = opt.interpolate(x3, x2, opt.minV, opt.maxV);
+    var righttop    = opt.interpolate(x1, x3, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.lt = {
+        path: [ [0, lefttop], [topright, 1] ],
+        move: {
+          x:      0,
+          y:      1,
+          enter:  'br'
+        }
+      };
+      cell.edges.rt = {
+        path: [ [1, righttop], [0, leftbottom] ],
+        move: {
+          x:      -1,
+          y:      0,
+          enter:  'rb'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [0, leftbottom], [0, lefttop], [topright, 1], [1, 1], [1, righttop] ]);
+  },
+
+  pentagon_tr_bt: function(cell, x0, x1, x2, x3, opt) {
+    var topleft     = opt.interpolate_a(x3, x2, opt.minV, opt.maxV);
+    var topright    = opt.interpolate_b(x3, x2, opt.minV, opt.maxV);
+    var rightbottom = opt.interpolate(x1, x2, opt.minV, opt.maxV);
+    var bottomright = opt.interpolate(x0, x1, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.br = {
+        path: [ [bottomright, 0], [topleft, 1] ],
+        move: {
+          x:      0,
+          y:      1,
+          enter:  'bl'
+        }
+      };
+      cell.edges.tr = {
+        path: [ [topright, 1], [1, rightbottom] ],
+        move: {
+          x:      1,
+          y:      0,
+          enter:  'lb'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [topleft, 1], [topright, 1], [1, rightbottom], [1, 0], [bottomright, 0] ]);
+  },
+
+  pentagon_rb_lr: function(cell, x0, x1, x2, x3, opt) {
+    var leftbottom  = opt.interpolate(x0, x3, opt.minV, opt.maxV);
+    var righttop    = opt.interpolate_b(x1, x2, opt.minV, opt.maxV);
+    var rightbottom = opt.interpolate_a(x1, x2, opt.minV, opt.maxV);
+    var bottomleft  = opt.interpolate(x0, x1, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.lb = {
+        path: [ [0, leftbottom], [1, righttop] ],
+        move: {
+          x:      1,
+          y:      0,
+          enter:  'lt'
+        }
+      };
+      cell.edges.rb = {
+        path: [ [1, rightbottom], [bottomleft, 0] ],
+        move: {
+          x:      0,
+          y:      -1,
+          enter:  'tl'
+        }
+      };
+    }
+    if (opt.polygons)
+      cell.polygons.push([ [0, 0], [0, leftbottom], [1, righttop], [1, rightbottom], [bottomleft, 0] ]);
+  },
+
+  hexagon_lt_tr:  function(cell, x0, x1, x2, x3, opt) {
+    var leftbottom  = opt.interpolate(x0, x3, opt.minV, opt.maxV);
+    var topleft     = opt.interpolate_a(x3, x2, opt.minV, opt.maxV);
+    var topright    = opt.interpolate_b(x3, x2, opt.minV, opt.maxV);
+    var rightbottom = opt.interpolate(x1, x2, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.lb = {
+        path: [ [0, leftbottom], [topleft, 1] ],
+        move: {
+          x:      0,
+          y:      1,
+          enter:  'bl'
+        }
+      };
+      cell.edges.tr = {
+        path: [ [topright, 1], [1, rightbottom] ],
+        move: {
+          x:      1,
+          y:      0,
+          enter:  'lb'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [0, 0], [0, leftbottom], [topleft, 1], [topright, 1], [1, rightbottom], [1, 0] ]);
+  },
+
+  hexagon_bl_lt:  function(cell, x0, x1, x2, x3, opt) {
+    var bottomright = opt.interpolate(x0, x1, opt.minV, opt.maxV);
+    var leftbottom  = opt.interpolate_a(x0, x3, opt.minV, opt.maxV);
+    var lefttop     = opt.interpolate_b(x0, x3, opt.minV, opt.maxV);
+    var topright    = opt.interpolate(x3, x2, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.br = {
+        path: [ [bottomright, 0], [0, leftbottom] ],
+        move: {
+          x:      -1,
+          y:      0,
+          enter:  'rb'
+        }
+      };
+      cell.edges.lt = {
+        path: [ [0, lefttop], [topright, 1] ],
+        move: {
+          x:      0,
+          y:      1,
+          enter:  'br'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [bottomright, 0], [0, leftbottom], [0, lefttop], [topright, 1], [1, 1], [1, 0] ]);
+  },
+
+  hexagon_bl_rb:  function(cell, x0, x1, x2, x3, opt) {
+    var bottomleft  = opt.interpolate_a(x0, x1, opt.minV, opt.maxV);
+    var bottomright = opt.interpolate_b(x0, x1, opt.minV, opt.maxV);
+    var lefttop     = opt.interpolate(x0, x3, opt.minV, opt.maxV);
+    var righttop    = opt.interpolate(x1, x2, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.bl = {
+        path: [ [bottomleft, 0], [0, lefttop] ],
+        move: {
+          x:      -1,
+          y:      0,
+          enter:  'rt'
+        }
+      };
+      cell.edges.rt = {
+        path: [ [1, righttop], [bottomright, 0] ],
+        move: {
+          x:      0,
+          y:      -1,
+          enter:  'tr'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [bottomleft, 0], [0, lefttop], [0, 1], [1, 1], [1, righttop], [bottomright, 0] ]);
+  },
+
+  hexagon_tr_rb:  function(cell, x0, x1, x2, x3, opt) {
+    var bottomleft  = opt.interpolate(x0, x1, opt.minV, opt.maxV);
+    var topleft     = opt.interpolate(x3, x2, opt.minV, opt.maxV);
+    var righttop    = opt.interpolate_b(x1, x2, opt.minV, opt.maxV);
+    var rightbottom = opt.interpolate_a(x1, x2, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.tl = {
+        path: [ [topleft, 1], [1, righttop] ],
+        move: {
+          x:      1,
+          y:      0,
+          enter:  'lt'
+        }
+      };
+      cell.edges.rb = {
+        path: [ [1, rightbottom], [bottomleft, 0] ],
+        move: {
+          x:      0,
+          y:      -1,
+          enter:  'tl'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [0, 0], [0, 1], [topleft, 1], [1, righttop], [1, rightbottom], [bottomleft, 0] ]);
+  },
+
+  hexagon_lt_rb:  function(cell, x0, x1, x2, x3, opt) {
+    var leftbottom  = opt.interpolate(x0, x3, opt.minV, opt.maxV);
+    var topright    = opt.interpolate(x3, x2, opt.minV, opt.maxV);
+    var righttop    = opt.interpolate(x1, x2, opt.minV, opt.maxV);
+    var bottomleft  = opt.interpolate(x0, x1, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.lb = {
+        path: [ [0, leftbottom], [topright, 1] ],
+        move: {
+          x:      0,
+          y:      1,
+          enter:  'br'
+        }
+      };
+      cell.edges.rt = {
+        path: [ [1, righttop], [bottomleft, 0] ],
+        move: {
+          x:      0,
+          y:      -1,
+          enter:  'tl'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [0, 0], [0, leftbottom], [topright, 1], [1, 1], [1, righttop], [bottomleft, 0] ]);
+  },
+
+  hexagon_bl_tr:  function(cell, x0, x1, x2, x3, opt) {
+    var bottomright = opt.interpolate(x0, x1, opt.minV, opt.maxV);
+    var lefttop     = opt.interpolate(x0, x3, opt.minV, opt.maxV);
+    var topleft     = opt.interpolate(x3, x2, opt.minV, opt.maxV);
+    var rightbottom = opt.interpolate(x1, x2, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.br = {
+        path: [ [bottomright, 0], [0, lefttop] ],
+        move: {
+          x:      -1,
+          y:      0,
+          enter:  'rt'
+        }
+      };
+      cell.edges.tl = {
+        path: [ [topleft, 1], [1, rightbottom] ],
+        move: {
+          x:      1,
+          y:      0,
+          enter:  'lb'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [bottomright, 0], [0, lefttop], [0, 1], [topleft, 1], [1, rightbottom], [1, 0] ]);
+  },
+
+  heptagon_tr:    function(cell, x0, x1, x2, x3, opt) {
+    var bottomleft  = opt.interpolate_a(x0, x1, opt.minV, opt.maxV);
+    var bottomright = opt.interpolate_b(x0, x1, opt.minV, opt.maxV);
+    var leftbottom  = opt.interpolate_a(x0, x3, opt.minV, opt.maxV);
+    var lefttop     = opt.interpolate_b(x0, x3, opt.minV, opt.maxV);
+    var topright    = opt.interpolate(x3, x2, opt.minV, opt.maxV);
+    var righttop    = opt.interpolate(x1, x2, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.bl = {
+        path: [ [bottomleft, 0], [0, leftbottom] ],
+        move: {
+          x:      -1,
+          y:      0,
+          enter:  'rb'
+        }
+      };
+      cell.edges.lt = {
+        path: [ [0, lefttop], [topright, 1] ],
+        move: {
+          x:      0,
+          y:      1,
+          enter:  'br'
+        }
+      };
+      cell.edges.rt = {
+        path: [ [1, righttop], [bottomright, 0] ],
+        move: {
+          x:      0,
+          y:      -1,
+          enter:  'tr'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [bottomleft, 0], [0, leftbottom], [0, lefttop], [topright, 1], [1, 1], [1, righttop], [bottomright, 0] ]);
+  },
+
+  heptagon_bl:    function(cell, x0, x1, x2, x3, opt) {
+    var bottomleft  = opt.interpolate(x0, x1, opt.minV, opt.maxV);
+    var leftbottom  = opt.interpolate(x0, x3, opt.minV, opt.maxV);
+    var topleft     = opt.interpolate_a(x3, x2, opt.minV, opt.maxV);
+    var topright    = opt.interpolate_b(x3, x2, opt.minV, opt.maxV);
+    var righttop    = opt.interpolate_b(x1, x2, opt.minV, opt.maxV);
+    var rightbottom = opt.interpolate_a(x1, x2, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.lb = {
+        path: [ [0, leftbottom], [topleft, 1] ],
+        move: {
+          x:      0,
+          y:      1,
+          enter:  'bl'
+        }
+      };
+      cell.edges.tr = {
+        path: [ [topright, 1], [1, righttop] ],
+        move: {
+          x:      1,
+          y:      0,
+          enter:  'lt'
+        }
+      };
+      cell.edges.rb = {
+        path: [ [1, rightbottom], [bottomleft, 0] ],
+        move: {
+          x:      0,
+          y:      -1,
+          enter:  'tl'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [0, 0], [0, leftbottom], [topleft, 1], [topright, 1], [1, righttop], [1, rightbottom], [bottomleft, 0] ]);
+  },
+
+  heptagon_tl:    function(cell, x0, x1, x2, x3, opt) {
+    var bottomleft  = opt.interpolate_a(x0, x1, opt.minV, opt.maxV);
+    var bottomright = opt.interpolate_b(x0, x1, opt.minV, opt.maxV);
+    var lefttop     = opt.interpolate(x0, x3, opt.minV, opt.maxV);
+    var topleft     = opt.interpolate(x3, x2, opt.minV, opt.maxV);
+    var righttop    = opt.interpolate_b(x1, x2, opt.minV, opt.maxV);
+    var rightbottom = opt.interpolate_a(x1, x2, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.bl = {
+        path: [ [bottomleft, 0], [0, lefttop] ],
+        move: {
+          x:      -1,
+          y:      0,
+          enter:  'rt'
+        }
+      };
+      cell.edges.tl = {
+        path: [ [topleft, 1], [1, righttop] ],
+        move: {
+          x:      1,
+          y:      0,
+          enter:  'lt'
+        }
+      };
+      cell.edges.rb = {
+        path: [ [1, rightbottom], [bottomright, 0] ],
+        move: {
+          x:      0,
+          y:      -1,
+          enter:  'tr'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [bottomleft, 0], [0, lefttop], [0, 1], [topleft, 1], [1, righttop], [1, rightbottom], [bottomright, 0] ]);
+  },
+
+  heptagon_br:    function(cell, x0, x1, x2, x3, opt) {
+    var bottomright = opt.interpolate(x0, x1, opt.minV, opt.maxV);
+    var leftbottom  = opt.interpolate_a(x0, x3, opt.minV, opt.maxV);
+    var lefttop     = opt.interpolate_b(x0, x3, opt.minV, opt.maxV);
+    var topleft     = opt.interpolate_a(x3, x2, opt.minV, opt.maxV);
+    var topright    = opt.interpolate_b(x3, x2, opt.minV, opt.maxV);
+    var rightbottom = opt.interpolate(x1, x2, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.br = {
+        path: [ [bottomright, 0], [0, leftbottom] ],
+        move: {
+          x:      -1,
+          y:      0,
+          enter:  'rb'
+        }
+      };
+      cell.edges.lt = {
+        path: [ [0, lefttop], [topleft, 1] ],
+        move: {
+          x:      0,
+          y:      1,
+          enter:  'bl'
+        }
+      };
+      cell.edges.tr = {
+        path: [ [topright, 1], [1, rightbottom] ],
+        move: {
+          x:      1,
+          y:      0,
+          enter:  'lb'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [bottomright,0], [0, leftbottom], [0, lefttop], [topleft, 1], [topright, 1], [1, rightbottom], [1, 0] ]);
+  },
+
+  octagon:        function(cell, x0, x1, x2, x3, opt) {
+    var bottomleft  = opt.interpolate_a(x0, x1, opt.minV, opt.maxV);
+    var bottomright = opt.interpolate_b(x0, x1, opt.minV, opt.maxV);
+    var leftbottom  = opt.interpolate_a(x0, x3, opt.minV, opt.maxV);
+    var lefttop     = opt.interpolate_b(x0, x3, opt.minV, opt.maxV);
+    var topleft     = opt.interpolate_a(x3, x2, opt.minV, opt.maxV);
+    var topright    = opt.interpolate_b(x3, x2, opt.minV, opt.maxV);
+    var righttop    = opt.interpolate_b(x1, x2, opt.minV, opt.maxV);
+    var rightbottom = opt.interpolate_a(x1, x2, opt.minV, opt.maxV);
+
+    if (opt.polygons_full) {
+      cell.edges.bl = {
+        path: [ [bottomleft, 0], [0, leftbottom] ],
+        move: {
+          x:      -1,
+          y:      0,
+          enter:  'rb'
+        }
+      };
+      cell.edges.lt = {
+        path: [ [0, lefttop], [topleft, 1] ],
+        move: {
+          x:      0,
+          y:      1,
+          enter:  'bl'
+        }
+      };
+      cell.edges.tr = {
+        path: [ [topright, 1], [1, righttop] ],
+        move: {
+          x:      1,
+          y:      0,
+          enter:  'lt'
+        }
+      };
+      cell.edges.rb = {
+        path: [ [1, rightbottom], [bottomright, 0] ],
+        move: {
+          x:      0,
+          y:      -1,
+          enter:  'tr'
+        }
+      };
+    }
+
+    if (opt.polygons)
+      cell.polygons.push([ [bottomleft, 0], [0, leftbottom], [0, lefttop], [topleft, 1], [topright, 1], [1, righttop], [1, rightbottom], [bottomright, 0] ]);
+  }
+};
+
+
+/*
+ * Compute isobands(s) for a scalar 2D field given a certain
+ * threshold and a bandwidth by applying the Marching Squares
+ * Algorithm. The function returns a list of path coordinates
+ * either for individual polygons within each grid cell, or the
+ * outline of connected polygons.
+ */
+function isoBands(input, minV, bandWidth, options) {
+  var i,
+    j,
+    settings,
+    useQuadTree   = false,
+    tree          = null,
+    root          = null,
+    data          = null,
+    cellGrid      = null,
+    multiBand     = false,
+    bw            = [],
+    bandPolygons  = [],
+    ret           = [];
+
+  /* basic input validation */
+  if (!input) throw new Error('data is required');
+  if (minV === undefined || minV === null) throw new Error('lowerBound is required');
+  if (bandWidth === undefined || bandWidth === null) throw new Error('bandWidth is required');
+  if ((!!options) && (typeof options !== 'object')) throw new Error('options must be an object');
+
+  settings = isoBandOptions(options);
+
+  /* check for input data */
+  if (input instanceof QuadTree) {
+    tree = input;
+    root = input.root;
+    data = input.data;
+    if (!settings.noQuadTree)
+      useQuadTree = true;
+  } else if (Array.isArray(input) && Array.isArray(input[0])) {
+    data = input;
+  } else {
+    throw new Error('input is neither array of arrays nor object retrieved from \'QuadTree()\'');
+  }
+
+  /* check and prepare input thresholds */
+  if (Array.isArray(minV)) {
+    multiBand = true;
+
+    /* activate QuadTree optimization if not explicitly forbidden by user settings */
+    if (!settings.noQuadTree)
+      useQuadTree = true;
+
+    /* check if all minV are numbers */
+    for (i = 0; i < minV.length; i++)
+      if (isNaN(+minV[i]))
+        throw new Error('lowerBound[' + i + '] is not a number');
+
+    if (Array.isArray(bandWidth)) {
+      if (minV.length !== bandWidth.length)
+        throw new Error('lowerBound and bandWidth have unequal lengths');
+
+      /* check bandwidth values */
+      for (i = 0; i < bandWidth.length; i++)
+        if (isNaN(+bandWidth[i]))
+          throw new Error('bandWidth[' + i + '] is not a number');
+    } else {
+      if (isNaN(+bandWidth))
+        throw new Error('bandWidth must be a number');
+
+      bw = [];
+      for (i = 0; i < minV.length; i++) {
+        bw.push(bandWidth);
+      }
+      bandWidth = bw;
+    }
+  } else {
+    if (isNaN(+minV))
+      throw new Error('lowerBound must be a number');
+
+    minV = [ minV ];
+
+    if (isNaN(+bandWidth))
+      throw new Error('bandWidth must be a number');
+
+    bandWidth = [ bandWidth ];
+  }
+
+  /* create QuadTree root node if not already present */
+  if ((useQuadTree) && (!root)) {
+    tree = new QuadTree(data);
+    root = tree.root;
+    data = tree.data;
+  }
+
+  if (settings.verbose) {
+    if(settings.polygons)
+      console.log('MarchingSquaresJS-isoBands: returning single polygons for each grid cell');
+    else
+      console.log('MarchingSquaresJS-isoBands: returning polygon paths for entire data grid');
+
+    if (multiBand)
+      console.log('MarchingSquaresJS-isoBands: multiple bands requested, returning array of band polygons instead of polygons for a single band');
+  }
+
+  /* Done with all input validation, now let's start computing stuff */
+
+  /* loop over all minV values */
+  minV.forEach(function(lowerBound, b) {
+    bandPolygons = [];
+
+    /* store bounds for current computation in settings object */
+    settings.minV = lowerBound;
+    settings.maxV = lowerBound + bandWidth[b];
+
+    if(settings.verbose)
+      console.log('MarchingSquaresJS-isoBands: computing isobands for [' + lowerBound + ':' + (lowerBound + bandWidth[b]) + ']');
+
+    if (settings.polygons) {
+      /* compose list of polygons for each single cell */
+      if (useQuadTree) {
+        /* go through list of cells retrieved from QuadTree */
+        root
+          .cellsInBand(settings.minV, settings.maxV, true)
+          .forEach(function(c) {
+            bandPolygons  = bandPolygons.concat(
+              cell2Polygons(
+                prepareCell$1(data,
+                  c.x,
+                  c.y,
+                  settings),
+                c.x,
+                c.y,
+                settings
+              ));
+          });
+      } else {
+        /* go through entire array of input data */
+        for (j = 0; j < data.length - 1; ++j) {
+          for (i = 0; i < data[0].length - 1; ++i)
+            bandPolygons  = bandPolygons.concat(
+              cell2Polygons(
+                prepareCell$1(data,
+                  i,
+                  j,
+                  settings),
+                i,
+                j,
+                settings
+              ));
+        }
+      }
+    } else {
+      /* sparse grid of input data cells */
+      cellGrid = [];
+      for (i = 0; i < data[0].length - 1; ++i)
+        cellGrid[i] = [];
+
+      /* compose list of polygons for entire input grid */
+      if (useQuadTree) {
+        /* collect the cells */
+        root
+          .cellsInBand(settings.minV, settings.maxV, false)
+          .forEach(function(c) {
+            cellGrid[c.x][c.y] = prepareCell$1(data,
+              c.x,
+              c.y,
+              settings);
+          });
+      } else {
+        /* prepare cells */
+        for (i = 0; i < data[0].length - 1; ++i) {
+          for (j = 0; j < data.length - 1; ++j) {
+            cellGrid[i][j]  = prepareCell$1(data,
+              i,
+              j,
+              settings);
+          }
+        }
+      }
+
+      bandPolygons = traceBandPaths(data, cellGrid, settings);
+    }
+
+    /* finally, add polygons to output array */
+    if (multiBand)
+      ret.push(bandPolygons);
+    else
+      ret = bandPolygons;
+
+    if(typeof settings.successCallback === 'function')
+      settings.successCallback(ret, lowerBound, bandWidth[b]);
+  });
+
+  return ret;
+}
+
+/*
+ * Thats all for the public interface, below follows the actual
+ * implementation
+ */
+
+/*
+ *  For isoBands, each square is defined by the three states
+ * of its corner points. However, since computers use power-2
+ * values, we use 2bits per trit, i.e.:
+ *
+ * 00 ... below minV
+ * 01 ... between minV and maxV
+ * 10 ... above maxV
+ *
+ * Hence we map the 4-trit configurations as follows:
+ *
+ * 0000 => 0
+ * 0001 => 1
+ * 0002 => 2
+ * 0010 => 4
+ * 0011 => 5
+ * 0012 => 6
+ * 0020 => 8
+ * 0021 => 9
+ * 0022 => 10
+ * 0100 => 16
+ * 0101 => 17
+ * 0102 => 18
+ * 0110 => 20
+ * 0111 => 21
+ * 0112 => 22
+ * 0120 => 24
+ * 0121 => 25
+ * 0122 => 26
+ * 0200 => 32
+ * 0201 => 33
+ * 0202 => 34
+ * 0210 => 36
+ * 0211 => 37
+ * 0212 => 38
+ * 0220 => 40
+ * 0221 => 41
+ * 0222 => 42
+ * 1000 => 64
+ * 1001 => 65
+ * 1002 => 66
+ * 1010 => 68
+ * 1011 => 69
+ * 1012 => 70
+ * 1020 => 72
+ * 1021 => 73
+ * 1022 => 74
+ * 1100 => 80
+ * 1101 => 81
+ * 1102 => 82
+ * 1110 => 84
+ * 1111 => 85
+ * 1112 => 86
+ * 1120 => 88
+ * 1121 => 89
+ * 1122 => 90
+ * 1200 => 96
+ * 1201 => 97
+ * 1202 => 98
+ * 1210 => 100
+ * 1211 => 101
+ * 1212 => 102
+ * 1220 => 104
+ * 1221 => 105
+ * 1222 => 106
+ * 2000 => 128
+ * 2001 => 129
+ * 2002 => 130
+ * 2010 => 132
+ * 2011 => 133
+ * 2012 => 134
+ * 2020 => 136
+ * 2021 => 137
+ * 2022 => 138
+ * 2100 => 144
+ * 2101 => 145
+ * 2102 => 146
+ * 2110 => 148
+ * 2111 => 149
+ * 2112 => 150
+ * 2120 => 152
+ * 2121 => 153
+ * 2122 => 154
+ * 2200 => 160
+ * 2201 => 161
+ * 2202 => 162
+ * 2210 => 164
+ * 2211 => 165
+ * 2212 => 166
+ * 2220 => 168
+ * 2221 => 169
+ * 2222 => 170
+ */
+
+/*
+ * ####################################
+ * Some small helper functions
+ * ####################################
+ */
+
+function computeCenterAverage(bl, br, tr, tl, minV, maxV) {
+  var average = (tl + tr + br + bl) / 4;
+
+  if (average > maxV)
+    return 2; /* above isoband limits */
+
+  if (average < minV)
+    return 0; /* below isoband limits */
+
+  return 1; /* within isoband limits */
+}
+
+
+function prepareCell$1(grid, x, y, opt) {
+  var cell,
+    center_avg;
+
+  /*  compose the 4-trit corner representation */
+  var cval = 0;
+  var x3 = grid[y + 1][x];
+  var x2 = grid[y + 1][x + 1];
+  var x1 = grid[y][x + 1];
+  var x0 = grid[y][x];
+  var minV  = opt.minV;
+  var maxV  = opt.maxV;
+
+  /*
+   * Note that missing data within the grid will result
+   * in horribly failing to trace full polygon paths
+   */
+  if(isNaN(x0) || isNaN(x1) || isNaN(x2) || isNaN(x3)) {
+    return;
+  }
+
+  /*
+   * Here we detect the type of the cell
+   *
+   * x3 ---- x2
+   * |      |
+   * |      |
+   * x0 ---- x1
+   *
+   * with edge points
+   *
+   * x0 = (x,y),
+   * x1 = (x + 1, y),
+   * x2 = (x + 1, y + 1), and
+   * x3 = (x, y + 1)
+   *
+   * and compute the polygon intersections with the edges
+   * of the cell. Each edge value may be (i) below, (ii) within,
+   * or (iii) above the values of the isoband limits. We
+   * encode this property using 2 bits of information, where
+   *
+   * 00 ... below,
+   * 01 ... within, and
+   * 10 ... above
+   *
+   * Then we store the cells value as vector
+   *
+   * cval = (x0, x1, x2, x3)
+   *
+   * where x0 are the two least significant bits (0th, 1st),
+   * x1 the 2nd and 3rd bit, and so on. This essentially
+   * enables us to work with a single integer number
+   */
+
+  cval |= (x3 < minV) ? 0 : (x3 > maxV) ? 128 : 64;
+  cval |= (x2 < minV) ? 0 : (x2 > maxV) ? 32 : 16;
+  cval |= (x1 < minV) ? 0 : (x1 > maxV) ? 8 : 4;
+  cval |= (x0 < minV) ? 0 : (x0 > maxV) ? 2 : 1;
+
+  /* make sure cval is a number */
+  cval = +cval;
+
+  /*
+   * cell center average trit for ambiguous cases, where
+   * 0 ... below iso band
+   * 1 ... within iso band
+   * 2 ... above isoband
+   */
+  center_avg = 0;
+
+  cell = {
+    cval:         cval,
+    polygons:     [],
+    edges:        {},
+    x0:           x0,
+    x1:           x1,
+    x2:           x2,
+    x3:           x3,
+    x:            x,
+    y:            y
+  };
+
+  /*
+   * Compute interpolated intersections of the polygon(s)
+   * with the cell borders and (i) add edges for polygon
+   * trace-back, or (ii) a list of small closed polygons
+   * according to look-up table
+   */
+  switch (cval) {
+  case 85:  /* 1111 */
+    shapeCoordinates.square(cell, x0, x1, x2, x3, opt);
+    /* fall through */
+  case 0:   /* 0000 */
+    /* fall through */
+  case 170: /* 2222 */
+    break;
+
+    /* single triangle cases */
+
+  case 169: /* 2221 */
+    shapeCoordinates.triangle_bl(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 166: /* 2212 */
+    shapeCoordinates.triangle_br(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 154: /* 2122 */
+    shapeCoordinates.triangle_tr(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 106: /* 1222 */
+    shapeCoordinates.triangle_tl(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 1: /* 0001 */
+    shapeCoordinates.triangle_bl(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 4: /* 0010 */
+    shapeCoordinates.triangle_br(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 16: /* 0100 */
+    shapeCoordinates.triangle_tr(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 64: /* 1000 */
+    shapeCoordinates.triangle_tl(cell, x0, x1, x2, x3, opt);
+    break;
+
+
+    /* single trapezoid cases */
+
+  case 168: /* 2220 */
+    shapeCoordinates.tetragon_bl(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 162: /* 2202 */
+    shapeCoordinates.tetragon_br(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 138: /* 2022 */
+    shapeCoordinates.tetragon_tr(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 42: /* 0222 */
+    shapeCoordinates.tetragon_tl(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 2: /* 0002 */
+    shapeCoordinates.tetragon_bl(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 8: /* 0020 */
+    shapeCoordinates.tetragon_br(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 32: /* 0200 */
+    shapeCoordinates.tetragon_tr(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 128: /* 2000 */
+    shapeCoordinates.tetragon_tl(cell, x0, x1, x2, x3, opt);
+    break;
+
+
+    /* single rectangle cases */
+
+  case 5: /* 0011 */
+    shapeCoordinates.tetragon_b(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 20: /* 0110 */
+    shapeCoordinates.tetragon_r(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 80: /* 1100 */
+    shapeCoordinates.tetragon_t(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 65: /* 1001 */
+    shapeCoordinates.tetragon_l(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 165: /* 2211 */
+    shapeCoordinates.tetragon_b(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 150: /* 2112 */
+    shapeCoordinates.tetragon_r(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 90: /* 1122 */
+    shapeCoordinates.tetragon_t(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 105: /* 1221 */
+    shapeCoordinates.tetragon_l(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 160: /* 2200 */
+    shapeCoordinates.tetragon_lr(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 130: /* 2002 */
+    shapeCoordinates.tetragon_tb(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 10: /* 0022 */
+    shapeCoordinates.tetragon_lr(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 40: /* 0220 */
+    shapeCoordinates.tetragon_tb(cell, x0, x1, x2, x3, opt);
+    break;
+
+
+    /* single pentagon cases */
+
+  case 101: /* 1211 */
+    shapeCoordinates.pentagon_tr(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 149: /* 2111 */
+    shapeCoordinates.pentagon_tl(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 86: /* 1112 */
+    shapeCoordinates.pentagon_bl(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 89: /* 1121 */
+    shapeCoordinates.pentagon_br(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 69: /* 1011 */
+    shapeCoordinates.pentagon_tr(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 21: /* 0111 */
+    shapeCoordinates.pentagon_tl(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 84: /* 1110 */
+    shapeCoordinates.pentagon_bl(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 81: /* 1101 */
+    shapeCoordinates.pentagon_br(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 96: /* 1200 */
+    shapeCoordinates.pentagon_tr_rl(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 24: /* 0120 */
+    shapeCoordinates.pentagon_rb_bt(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 6: /* 0012 */
+    shapeCoordinates.pentagon_bl_lr(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 129: /* 2001 */
+    shapeCoordinates.pentagon_lt_tb(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 74: /* 1022 */
+    shapeCoordinates.pentagon_tr_rl(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 146: /* 2102 */
+    shapeCoordinates.pentagon_rb_bt(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 164: /* 2210 */
+    shapeCoordinates.pentagon_bl_lr(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 41: /* 0221 */
+    shapeCoordinates.pentagon_lt_tb(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 66: /* 1002 */
+    shapeCoordinates.pentagon_bl_tb(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 144: /* 2100 */
+    shapeCoordinates.pentagon_lt_rl(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 36: /* 0210 */
+    shapeCoordinates.pentagon_tr_bt(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 9: /* 0021 */
+    shapeCoordinates.pentagon_rb_lr(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 104: /* 1220 */
+    shapeCoordinates.pentagon_bl_tb(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 26: /* 0122 */
+    shapeCoordinates.pentagon_lt_rl(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 134: /* 2012 */
+    shapeCoordinates.pentagon_tr_bt(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 161: /* 2201 */
+    shapeCoordinates.pentagon_rb_lr(cell, x0, x1, x2, x3, opt);
+    break;
+
+
+    /* single hexagon cases */
+
+  case 37: /* 0211 */
+    shapeCoordinates.hexagon_lt_tr(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 148: /* 2110 */
+    shapeCoordinates.hexagon_bl_lt(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 82: /* 1102 */
+    shapeCoordinates.hexagon_bl_rb(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 73: /* 1021 */
+    shapeCoordinates.hexagon_tr_rb(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 133: /* 2011 */
+    shapeCoordinates.hexagon_lt_tr(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 22: /* 0112 */
+    shapeCoordinates.hexagon_bl_lt(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 88: /* 1120 */
+    shapeCoordinates.hexagon_bl_rb(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 97: /* 1201 */
+    shapeCoordinates.hexagon_tr_rb(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 145: /* 2101 */
+    shapeCoordinates.hexagon_lt_rb(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 25: /* 0121 */
+    shapeCoordinates.hexagon_lt_rb(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 70: /* 1012 */
+    shapeCoordinates.hexagon_bl_tr(cell, x0, x1, x2, x3, opt);
+    break;
+
+  case 100: /* 1210 */
+    shapeCoordinates.hexagon_bl_tr(cell, x0, x1, x2, x3, opt);
+    break;
+
+
+    /* 6-sided saddles */
+
+  case 17: /* 0101 */
+    center_avg = computeCenterAverage(x0, x1, x2, x3, minV, maxV);
+    /* should never be center_avg === 2 */
+    if (center_avg === 0) {
+      shapeCoordinates.triangle_bl(cell, x0, x1, x2, x3, opt);
+      shapeCoordinates.triangle_tr(cell, x0, x1, x2, x3, opt);
+    } else {
+      shapeCoordinates.hexagon_lt_rb(cell, x0, x1, x2, x3, opt);
+    }
+    break;
+
+  case 68: /* 1010 */
+    center_avg = computeCenterAverage(x0, x1, x2, x3, minV, maxV);
+    /* should never be center_avg === 2 */
+    if (center_avg === 0) {
+      shapeCoordinates.triangle_tl(cell, x0, x1, x2, x3, opt);
+      shapeCoordinates.triangle_br(cell, x0, x1, x2, x3, opt);
+    } else {
+      shapeCoordinates.hexagon_bl_tr(cell, x0, x1, x2, x3, opt);
+    }
+    break;
+
+  case 153: /* 2121 */
+    center_avg = computeCenterAverage(x0, x1, x2, x3, minV, maxV);
+    /* should never be center_avg === 0 */
+    if (center_avg === 2) {
+      shapeCoordinates.triangle_bl(cell, x0, x1, x2, x3, opt);
+      shapeCoordinates.triangle_tr(cell, x0, x1, x2, x3, opt);
+    } else {
+      shapeCoordinates.hexagon_lt_rb(cell, x0, x1, x2, x3, opt);
+    }
+    break;
+
+  case 102: /* 1212 */
+    center_avg = computeCenterAverage(x0, x1, x2, x3, minV, maxV);
+    /* should never be center_avg === 0 */
+    if (center_avg === 2) {
+      shapeCoordinates.triangle_tl(cell, x0, x1, x2, x3, opt);
+      shapeCoordinates.triangle_br(cell, x0, x1, x2, x3, opt);
+    } else {
+      shapeCoordinates.hexagon_bl_tr(cell, x0, x1, x2, x3, opt);
+    }
+    break;
+
+
+    /* 7-sided saddles */
+
+  case 152: /* 2120 */
+
+    center_avg = computeCenterAverage(x0, x1, x2, x3, minV, maxV);
+    /* should never be center_avg === 0 */
+    if (center_avg === 2) {
+      shapeCoordinates.triangle_tr(cell, x0, x1, x2, x3, opt);
+      shapeCoordinates.tetragon_bl(cell, x0, x1, x2, x3, opt);
+    } else {
+      shapeCoordinates.heptagon_tr(cell, x0, x1, x2, x3, opt);
+    }
+    break;
+
+  case 137: /* 2021 */
+    center_avg = computeCenterAverage(x0, x1, x2, x3, minV, maxV);
+    /* should never be center_avg === 0 */
+    if (center_avg === 2) {
+      shapeCoordinates.triangle_bl(cell, x0, x1, x2, x3, opt);
+      shapeCoordinates.tetragon_tr(cell, x0, x1, x2, x3, opt);
+    } else {
+      shapeCoordinates.heptagon_bl(cell, x0, x1, x2, x3, opt);
+    }
+    break;
+
+  case 98: /* 1202 */
+    center_avg = computeCenterAverage(x0, x1, x2, x3, minV, maxV);
+    /* should never be center_avg === 0 */
+    if (center_avg === 2) {
+      shapeCoordinates.triangle_tl(cell, x0, x1, x2, x3, opt);
+      shapeCoordinates.tetragon_br(cell, x0, x1, x2, x3, opt);
+    } else {
+      shapeCoordinates.heptagon_tl(cell, x0, x1, x2, x3, opt);
+    }
+    break;
+
+  case 38: /* 0212 */
+    center_avg = computeCenterAverage(x0, x1, x2, x3, minV, maxV);
+    /* should never be center_avg === 0 */
+    if (center_avg === 2) {
+      shapeCoordinates.triangle_br(cell, x0, x1, x2, x3, opt);
+      shapeCoordinates.tetragon_tl(cell, x0, x1, x2, x3, opt);
+    } else {
+      shapeCoordinates.heptagon_br(cell, x0, x1, x2, x3, opt);
+    }
+    break;
+
+  case 18: /* 0102 */
+    center_avg = computeCenterAverage(x0, x1, x2, x3, minV, maxV);
+    /* should never be center_avg === 2 */
+    if (center_avg === 0) {
+      shapeCoordinates.triangle_tr(cell, x0, x1, x2, x3, opt);
+      shapeCoordinates.tetragon_bl(cell, x0, x1, x2, x3, opt);
+    } else {
+      shapeCoordinates.heptagon_tr(cell, x0, x1, x2, x3, opt);
+    }
+    break;
+
+  case 33: /* 0201 */
+    center_avg = computeCenterAverage(x0, x1, x2, x3, minV, maxV);
+    /* should never be center_avg === 2 */
+    if (center_avg === 0) {
+      shapeCoordinates.triangle_bl(cell, x0, x1, x2, x3, opt);
+      shapeCoordinates.tetragon_tr(cell, x0, x1, x2, x3, opt);
+    } else {
+      shapeCoordinates.heptagon_bl(cell, x0, x1, x2, x3, opt);
+    }
+    break;
+
+  case 72: /* 1020 */
+    center_avg = computeCenterAverage(x0, x1, x2, x3, minV, maxV);
+    /* should never be center_avg === 2 */
+    if (center_avg === 0) {
+      shapeCoordinates.triangle_tl(cell, x0, x1, x2, x3, opt);
+      shapeCoordinates.tetragon_br(cell, x0, x1, x2, x3, opt);
+    } else {
+      shapeCoordinates.heptagon_tl(cell, x0, x1, x2, x3, opt);
+    }
+    break;
+
+  case 132: /* 2010 */
+    center_avg = computeCenterAverage(x0, x1, x2, x3, minV, maxV);
+    /* should never be center_avg === 2 */
+    if (center_avg === 0) {
+      shapeCoordinates.triangle_br(cell, x0, x1, x2, x3, opt);
+      shapeCoordinates.tetragon_tl(cell, x0, x1, x2, x3, opt);
+    } else {
+      shapeCoordinates.heptagon_br(cell, x0, x1, x2, x3, opt);
+    }
+    break;
+
+
+    /* 8-sided saddles */
+
+  case 136: /* 2020 */
+    center_avg = computeCenterAverage(x0, x1, x2, x3, minV, maxV);
+    if (center_avg === 0) {
+      shapeCoordinates.tetragon_tl(cell, x0, x1, x2, x3, opt);
+      shapeCoordinates.tetragon_br(cell, x0, x1, x2, x3, opt);
+    } else if (center_avg === 1) {
+      shapeCoordinates.octagon(cell, x0, x1, x2, x3, opt);
+    } else {
+      shapeCoordinates.tetragon_bl(cell, x0, x1, x2, x3, opt);
+      shapeCoordinates.tetragon_tr(cell, x0, x1, x2, x3, opt);
+    }
+    break;
+
+  case 34: /* 0202 */
+    center_avg = computeCenterAverage(x0, x1, x2, x3, minV, maxV);
+    if (center_avg === 0) {
+      shapeCoordinates.tetragon_bl(cell, x0, x1, x2, x3, opt);
+      shapeCoordinates.tetragon_tr(cell, x0, x1, x2, x3, opt);
+    } else if (center_avg === 1) {
+      shapeCoordinates.octagon(cell, x0, x1, x2, x3, opt);
+    } else {
+      shapeCoordinates.tetragon_tl(cell, x0, x1, x2, x3, opt);
+      shapeCoordinates.tetragon_br(cell, x0, x1, x2, x3, opt);
+    }
+    break;
+  }
+
+  return cell;
+}
+
+
+
+
+/***/ }),
+/* 377 */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "getDatasetAxis", function() { return getDatasetAxis; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "calculateTickRange", function() { return calculateTickRange; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "getColorConverter", function() { return getColorConverter; });
 /* harmony import */ var d3_array__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(224);
-/* harmony import */ var lodash_uniq__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(377);
+/* harmony import */ var lodash_uniq__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(378);
 /* harmony import */ var lodash_uniq__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(lodash_uniq__WEBPACK_IMPORTED_MODULE_1__);
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -17718,10 +21192,10 @@ function getColorConverter(dataset) {
 ;
 
 /***/ }),
-/* 377 */
+/* 378 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseUniq = __webpack_require__(378);
+var baseUniq = __webpack_require__(379);
 
 /**
  * Creates a duplicate-free version of an array, using
@@ -17749,15 +21223,15 @@ module.exports = uniq;
 
 
 /***/ }),
-/* 378 */
+/* 379 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var SetCache = __webpack_require__(379),
-    arrayIncludes = __webpack_require__(413),
-    arrayIncludesWith = __webpack_require__(418),
-    cacheHas = __webpack_require__(419),
-    createSet = __webpack_require__(420),
-    setToArray = __webpack_require__(423);
+var SetCache = __webpack_require__(380),
+    arrayIncludes = __webpack_require__(414),
+    arrayIncludesWith = __webpack_require__(419),
+    cacheHas = __webpack_require__(420),
+    createSet = __webpack_require__(421),
+    setToArray = __webpack_require__(424);
 
 /** Used as the size to enable large array optimizations. */
 var LARGE_ARRAY_SIZE = 200;
@@ -17827,12 +21301,12 @@ module.exports = baseUniq;
 
 
 /***/ }),
-/* 379 */
+/* 380 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var MapCache = __webpack_require__(380),
-    setCacheAdd = __webpack_require__(411),
-    setCacheHas = __webpack_require__(412);
+var MapCache = __webpack_require__(381),
+    setCacheAdd = __webpack_require__(412),
+    setCacheHas = __webpack_require__(413);
 
 /**
  *
@@ -17860,14 +21334,14 @@ module.exports = SetCache;
 
 
 /***/ }),
-/* 380 */
+/* 381 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var mapCacheClear = __webpack_require__(381),
-    mapCacheDelete = __webpack_require__(405),
-    mapCacheGet = __webpack_require__(408),
-    mapCacheHas = __webpack_require__(409),
-    mapCacheSet = __webpack_require__(410);
+var mapCacheClear = __webpack_require__(382),
+    mapCacheDelete = __webpack_require__(406),
+    mapCacheGet = __webpack_require__(409),
+    mapCacheHas = __webpack_require__(410),
+    mapCacheSet = __webpack_require__(411);
 
 /**
  * Creates a map cache object to store key-value pairs.
@@ -17898,12 +21372,12 @@ module.exports = MapCache;
 
 
 /***/ }),
-/* 381 */
+/* 382 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var Hash = __webpack_require__(382),
-    ListCache = __webpack_require__(396),
-    Map = __webpack_require__(404);
+var Hash = __webpack_require__(383),
+    ListCache = __webpack_require__(397),
+    Map = __webpack_require__(405);
 
 /**
  * Removes all key-value entries from the map.
@@ -17925,14 +21399,14 @@ module.exports = mapCacheClear;
 
 
 /***/ }),
-/* 382 */
+/* 383 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var hashClear = __webpack_require__(383),
-    hashDelete = __webpack_require__(392),
-    hashGet = __webpack_require__(393),
-    hashHas = __webpack_require__(394),
-    hashSet = __webpack_require__(395);
+var hashClear = __webpack_require__(384),
+    hashDelete = __webpack_require__(393),
+    hashGet = __webpack_require__(394),
+    hashHas = __webpack_require__(395),
+    hashSet = __webpack_require__(396);
 
 /**
  * Creates a hash object.
@@ -17963,10 +21437,10 @@ module.exports = Hash;
 
 
 /***/ }),
-/* 383 */
+/* 384 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var nativeCreate = __webpack_require__(384);
+var nativeCreate = __webpack_require__(385);
 
 /**
  * Removes all key-value entries from the hash.
@@ -17984,10 +21458,10 @@ module.exports = hashClear;
 
 
 /***/ }),
-/* 384 */
+/* 385 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var getNative = __webpack_require__(385);
+var getNative = __webpack_require__(386);
 
 /* Built-in method references that are verified to be native. */
 var nativeCreate = getNative(Object, 'create');
@@ -17996,11 +21470,11 @@ module.exports = nativeCreate;
 
 
 /***/ }),
-/* 385 */
+/* 386 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseIsNative = __webpack_require__(386),
-    getValue = __webpack_require__(391);
+var baseIsNative = __webpack_require__(387),
+    getValue = __webpack_require__(392);
 
 /**
  * Gets the native function at `key` of `object`.
@@ -18019,13 +21493,13 @@ module.exports = getNative;
 
 
 /***/ }),
-/* 386 */
+/* 387 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var isFunction = __webpack_require__(387),
-    isMasked = __webpack_require__(388),
+var isFunction = __webpack_require__(388),
+    isMasked = __webpack_require__(389),
     isObject = __webpack_require__(110),
-    toSource = __webpack_require__(390);
+    toSource = __webpack_require__(391);
 
 /**
  * Used to match `RegExp`
@@ -18072,7 +21546,7 @@ module.exports = baseIsNative;
 
 
 /***/ }),
-/* 387 */
+/* 388 */
 /***/ (function(module, exports, __webpack_require__) {
 
 var baseGetTag = __webpack_require__(119),
@@ -18115,10 +21589,10 @@ module.exports = isFunction;
 
 
 /***/ }),
-/* 388 */
+/* 389 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var coreJsData = __webpack_require__(389);
+var coreJsData = __webpack_require__(390);
 
 /** Used to detect methods masquerading as native. */
 var maskSrcKey = (function() {
@@ -18141,7 +21615,7 @@ module.exports = isMasked;
 
 
 /***/ }),
-/* 389 */
+/* 390 */
 /***/ (function(module, exports, __webpack_require__) {
 
 var root = __webpack_require__(112);
@@ -18153,7 +21627,7 @@ module.exports = coreJsData;
 
 
 /***/ }),
-/* 390 */
+/* 391 */
 /***/ (function(module, exports) {
 
 /** Used for built-in method references. */
@@ -18185,7 +21659,7 @@ module.exports = toSource;
 
 
 /***/ }),
-/* 391 */
+/* 392 */
 /***/ (function(module, exports) {
 
 /**
@@ -18204,7 +21678,7 @@ module.exports = getValue;
 
 
 /***/ }),
-/* 392 */
+/* 393 */
 /***/ (function(module, exports) {
 
 /**
@@ -18227,10 +21701,10 @@ module.exports = hashDelete;
 
 
 /***/ }),
-/* 393 */
+/* 394 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var nativeCreate = __webpack_require__(384);
+var nativeCreate = __webpack_require__(385);
 
 /** Used to stand-in for `undefined` hash values. */
 var HASH_UNDEFINED = '__lodash_hash_undefined__';
@@ -18263,10 +21737,10 @@ module.exports = hashGet;
 
 
 /***/ }),
-/* 394 */
+/* 395 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var nativeCreate = __webpack_require__(384);
+var nativeCreate = __webpack_require__(385);
 
 /** Used for built-in method references. */
 var objectProto = Object.prototype;
@@ -18292,10 +21766,10 @@ module.exports = hashHas;
 
 
 /***/ }),
-/* 395 */
+/* 396 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var nativeCreate = __webpack_require__(384);
+var nativeCreate = __webpack_require__(385);
 
 /** Used to stand-in for `undefined` hash values. */
 var HASH_UNDEFINED = '__lodash_hash_undefined__';
@@ -18321,14 +21795,14 @@ module.exports = hashSet;
 
 
 /***/ }),
-/* 396 */
+/* 397 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var listCacheClear = __webpack_require__(397),
-    listCacheDelete = __webpack_require__(398),
-    listCacheGet = __webpack_require__(401),
-    listCacheHas = __webpack_require__(402),
-    listCacheSet = __webpack_require__(403);
+var listCacheClear = __webpack_require__(398),
+    listCacheDelete = __webpack_require__(399),
+    listCacheGet = __webpack_require__(402),
+    listCacheHas = __webpack_require__(403),
+    listCacheSet = __webpack_require__(404);
 
 /**
  * Creates an list cache object.
@@ -18359,7 +21833,7 @@ module.exports = ListCache;
 
 
 /***/ }),
-/* 397 */
+/* 398 */
 /***/ (function(module, exports) {
 
 /**
@@ -18378,10 +21852,10 @@ module.exports = listCacheClear;
 
 
 /***/ }),
-/* 398 */
+/* 399 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var assocIndexOf = __webpack_require__(399);
+var assocIndexOf = __webpack_require__(400);
 
 /** Used for built-in method references. */
 var arrayProto = Array.prototype;
@@ -18419,10 +21893,10 @@ module.exports = listCacheDelete;
 
 
 /***/ }),
-/* 399 */
+/* 400 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var eq = __webpack_require__(400);
+var eq = __webpack_require__(401);
 
 /**
  * Gets the index at which the `key` is found in `array` of key-value pairs.
@@ -18446,7 +21920,7 @@ module.exports = assocIndexOf;
 
 
 /***/ }),
-/* 400 */
+/* 401 */
 /***/ (function(module, exports) {
 
 /**
@@ -18489,10 +21963,10 @@ module.exports = eq;
 
 
 /***/ }),
-/* 401 */
+/* 402 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var assocIndexOf = __webpack_require__(399);
+var assocIndexOf = __webpack_require__(400);
 
 /**
  * Gets the list cache value for `key`.
@@ -18514,10 +21988,10 @@ module.exports = listCacheGet;
 
 
 /***/ }),
-/* 402 */
+/* 403 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var assocIndexOf = __webpack_require__(399);
+var assocIndexOf = __webpack_require__(400);
 
 /**
  * Checks if a list cache value for `key` exists.
@@ -18536,10 +22010,10 @@ module.exports = listCacheHas;
 
 
 /***/ }),
-/* 403 */
+/* 404 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var assocIndexOf = __webpack_require__(399);
+var assocIndexOf = __webpack_require__(400);
 
 /**
  * Sets the list cache `key` to `value`.
@@ -18568,10 +22042,10 @@ module.exports = listCacheSet;
 
 
 /***/ }),
-/* 404 */
+/* 405 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var getNative = __webpack_require__(385),
+var getNative = __webpack_require__(386),
     root = __webpack_require__(112);
 
 /* Built-in method references that are verified to be native. */
@@ -18581,10 +22055,10 @@ module.exports = Map;
 
 
 /***/ }),
-/* 405 */
+/* 406 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var getMapData = __webpack_require__(406);
+var getMapData = __webpack_require__(407);
 
 /**
  * Removes `key` and its value from the map.
@@ -18605,10 +22079,10 @@ module.exports = mapCacheDelete;
 
 
 /***/ }),
-/* 406 */
+/* 407 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var isKeyable = __webpack_require__(407);
+var isKeyable = __webpack_require__(408);
 
 /**
  * Gets the data for `map`.
@@ -18629,7 +22103,7 @@ module.exports = getMapData;
 
 
 /***/ }),
-/* 407 */
+/* 408 */
 /***/ (function(module, exports) {
 
 /**
@@ -18650,10 +22124,10 @@ module.exports = isKeyable;
 
 
 /***/ }),
-/* 408 */
+/* 409 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var getMapData = __webpack_require__(406);
+var getMapData = __webpack_require__(407);
 
 /**
  * Gets the map value for `key`.
@@ -18672,10 +22146,10 @@ module.exports = mapCacheGet;
 
 
 /***/ }),
-/* 409 */
+/* 410 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var getMapData = __webpack_require__(406);
+var getMapData = __webpack_require__(407);
 
 /**
  * Checks if a map value for `key` exists.
@@ -18694,10 +22168,10 @@ module.exports = mapCacheHas;
 
 
 /***/ }),
-/* 410 */
+/* 411 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var getMapData = __webpack_require__(406);
+var getMapData = __webpack_require__(407);
 
 /**
  * Sets the map `key` to `value`.
@@ -18722,7 +22196,7 @@ module.exports = mapCacheSet;
 
 
 /***/ }),
-/* 411 */
+/* 412 */
 /***/ (function(module, exports) {
 
 /** Used to stand-in for `undefined` hash values. */
@@ -18747,7 +22221,7 @@ module.exports = setCacheAdd;
 
 
 /***/ }),
-/* 412 */
+/* 413 */
 /***/ (function(module, exports) {
 
 /**
@@ -18767,10 +22241,10 @@ module.exports = setCacheHas;
 
 
 /***/ }),
-/* 413 */
+/* 414 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseIndexOf = __webpack_require__(414);
+var baseIndexOf = __webpack_require__(415);
 
 /**
  * A specialized version of `_.includes` for arrays without support for
@@ -18790,12 +22264,12 @@ module.exports = arrayIncludes;
 
 
 /***/ }),
-/* 414 */
+/* 415 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseFindIndex = __webpack_require__(415),
-    baseIsNaN = __webpack_require__(416),
-    strictIndexOf = __webpack_require__(417);
+var baseFindIndex = __webpack_require__(416),
+    baseIsNaN = __webpack_require__(417),
+    strictIndexOf = __webpack_require__(418);
 
 /**
  * The base implementation of `_.indexOf` without `fromIndex` bounds checks.
@@ -18816,7 +22290,7 @@ module.exports = baseIndexOf;
 
 
 /***/ }),
-/* 415 */
+/* 416 */
 /***/ (function(module, exports) {
 
 /**
@@ -18846,7 +22320,7 @@ module.exports = baseFindIndex;
 
 
 /***/ }),
-/* 416 */
+/* 417 */
 /***/ (function(module, exports) {
 
 /**
@@ -18864,7 +22338,7 @@ module.exports = baseIsNaN;
 
 
 /***/ }),
-/* 417 */
+/* 418 */
 /***/ (function(module, exports) {
 
 /**
@@ -18893,7 +22367,7 @@ module.exports = strictIndexOf;
 
 
 /***/ }),
-/* 418 */
+/* 419 */
 /***/ (function(module, exports) {
 
 /**
@@ -18921,7 +22395,7 @@ module.exports = arrayIncludesWith;
 
 
 /***/ }),
-/* 419 */
+/* 420 */
 /***/ (function(module, exports) {
 
 /**
@@ -18940,12 +22414,12 @@ module.exports = cacheHas;
 
 
 /***/ }),
-/* 420 */
+/* 421 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var Set = __webpack_require__(421),
-    noop = __webpack_require__(422),
-    setToArray = __webpack_require__(423);
+var Set = __webpack_require__(422),
+    noop = __webpack_require__(423),
+    setToArray = __webpack_require__(424);
 
 /** Used as references for various `Number` constants. */
 var INFINITY = 1 / 0;
@@ -18965,10 +22439,10 @@ module.exports = createSet;
 
 
 /***/ }),
-/* 421 */
+/* 422 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var getNative = __webpack_require__(385),
+var getNative = __webpack_require__(386),
     root = __webpack_require__(112);
 
 /* Built-in method references that are verified to be native. */
@@ -18978,7 +22452,7 @@ module.exports = Set;
 
 
 /***/ }),
-/* 422 */
+/* 423 */
 /***/ (function(module, exports) {
 
 /**
@@ -19001,7 +22475,7 @@ module.exports = noop;
 
 
 /***/ }),
-/* 423 */
+/* 424 */
 /***/ (function(module, exports) {
 
 /**
@@ -19025,21 +22499,21 @@ module.exports = setToArray;
 
 
 /***/ }),
-/* 424 */
+/* 425 */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "default", function() { return Sources; });
-/* harmony import */ var lodash_isEmpty__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(425);
+/* harmony import */ var lodash_isEmpty__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(426);
 /* harmony import */ var lodash_isEmpty__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(lodash_isEmpty__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var lodash_toPairs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(446);
+/* harmony import */ var lodash_toPairs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(447);
 /* harmony import */ var lodash_toPairs__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(lodash_toPairs__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var lodash_debounce__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(109);
 /* harmony import */ var lodash_debounce__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(lodash_debounce__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var lodash_isPlainObject__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(456);
+/* harmony import */ var lodash_isPlainObject__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(457);
 /* harmony import */ var lodash_isPlainObject__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(lodash_isPlainObject__WEBPACK_IMPORTED_MODULE_3__);
-/* harmony import */ var lodash_isFunction__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(387);
+/* harmony import */ var lodash_isFunction__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(388);
 /* harmony import */ var lodash_isFunction__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(lodash_isFunction__WEBPACK_IMPORTED_MODULE_4__);
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
@@ -19120,17 +22594,17 @@ var Sources = /*#__PURE__*/function () {
 
 
 /***/ }),
-/* 425 */
+/* 426 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseKeys = __webpack_require__(426),
-    getTag = __webpack_require__(430),
-    isArguments = __webpack_require__(434),
-    isArray = __webpack_require__(436),
-    isArrayLike = __webpack_require__(437),
-    isBuffer = __webpack_require__(439),
-    isPrototype = __webpack_require__(427),
-    isTypedArray = __webpack_require__(442);
+var baseKeys = __webpack_require__(427),
+    getTag = __webpack_require__(431),
+    isArguments = __webpack_require__(435),
+    isArray = __webpack_require__(437),
+    isArrayLike = __webpack_require__(438),
+    isBuffer = __webpack_require__(440),
+    isPrototype = __webpack_require__(428),
+    isTypedArray = __webpack_require__(443);
 
 /** `Object#toString` result references. */
 var mapTag = '[object Map]',
@@ -19203,11 +22677,11 @@ module.exports = isEmpty;
 
 
 /***/ }),
-/* 426 */
+/* 427 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var isPrototype = __webpack_require__(427),
-    nativeKeys = __webpack_require__(428);
+var isPrototype = __webpack_require__(428),
+    nativeKeys = __webpack_require__(429);
 
 /** Used for built-in method references. */
 var objectProto = Object.prototype;
@@ -19239,7 +22713,7 @@ module.exports = baseKeys;
 
 
 /***/ }),
-/* 427 */
+/* 428 */
 /***/ (function(module, exports) {
 
 /** Used for built-in method references. */
@@ -19263,10 +22737,10 @@ module.exports = isPrototype;
 
 
 /***/ }),
-/* 428 */
+/* 429 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var overArg = __webpack_require__(429);
+var overArg = __webpack_require__(430);
 
 /* Built-in method references for those with the same name as other `lodash` methods. */
 var nativeKeys = overArg(Object.keys, Object);
@@ -19275,7 +22749,7 @@ module.exports = nativeKeys;
 
 
 /***/ }),
-/* 429 */
+/* 430 */
 /***/ (function(module, exports) {
 
 /**
@@ -19296,16 +22770,16 @@ module.exports = overArg;
 
 
 /***/ }),
-/* 430 */
+/* 431 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var DataView = __webpack_require__(431),
-    Map = __webpack_require__(404),
-    Promise = __webpack_require__(432),
-    Set = __webpack_require__(421),
-    WeakMap = __webpack_require__(433),
+var DataView = __webpack_require__(432),
+    Map = __webpack_require__(405),
+    Promise = __webpack_require__(433),
+    Set = __webpack_require__(422),
+    WeakMap = __webpack_require__(434),
     baseGetTag = __webpack_require__(119),
-    toSource = __webpack_require__(390);
+    toSource = __webpack_require__(391);
 
 /** `Object#toString` result references. */
 var mapTag = '[object Map]',
@@ -19360,10 +22834,10 @@ module.exports = getTag;
 
 
 /***/ }),
-/* 431 */
+/* 432 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var getNative = __webpack_require__(385),
+var getNative = __webpack_require__(386),
     root = __webpack_require__(112);
 
 /* Built-in method references that are verified to be native. */
@@ -19373,10 +22847,10 @@ module.exports = DataView;
 
 
 /***/ }),
-/* 432 */
+/* 433 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var getNative = __webpack_require__(385),
+var getNative = __webpack_require__(386),
     root = __webpack_require__(112);
 
 /* Built-in method references that are verified to be native. */
@@ -19386,10 +22860,10 @@ module.exports = Promise;
 
 
 /***/ }),
-/* 433 */
+/* 434 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var getNative = __webpack_require__(385),
+var getNative = __webpack_require__(386),
     root = __webpack_require__(112);
 
 /* Built-in method references that are verified to be native. */
@@ -19399,10 +22873,10 @@ module.exports = WeakMap;
 
 
 /***/ }),
-/* 434 */
+/* 435 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseIsArguments = __webpack_require__(435),
+var baseIsArguments = __webpack_require__(436),
     isObjectLike = __webpack_require__(123);
 
 /** Used for built-in method references. */
@@ -19441,7 +22915,7 @@ module.exports = isArguments;
 
 
 /***/ }),
-/* 435 */
+/* 436 */
 /***/ (function(module, exports, __webpack_require__) {
 
 var baseGetTag = __webpack_require__(119),
@@ -19465,7 +22939,7 @@ module.exports = baseIsArguments;
 
 
 /***/ }),
-/* 436 */
+/* 437 */
 /***/ (function(module, exports) {
 
 /**
@@ -19497,11 +22971,11 @@ module.exports = isArray;
 
 
 /***/ }),
-/* 437 */
+/* 438 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var isFunction = __webpack_require__(387),
-    isLength = __webpack_require__(438);
+var isFunction = __webpack_require__(388),
+    isLength = __webpack_require__(439);
 
 /**
  * Checks if `value` is array-like. A value is considered array-like if it's
@@ -19536,7 +23010,7 @@ module.exports = isArrayLike;
 
 
 /***/ }),
-/* 438 */
+/* 439 */
 /***/ (function(module, exports) {
 
 /** Used as references for various `Number` constants. */
@@ -19577,11 +23051,11 @@ module.exports = isLength;
 
 
 /***/ }),
-/* 439 */
+/* 440 */
 /***/ (function(module, exports, __webpack_require__) {
 
 /* WEBPACK VAR INJECTION */(function(module) {var root = __webpack_require__(112),
-    stubFalse = __webpack_require__(441);
+    stubFalse = __webpack_require__(442);
 
 /** Detect free variable `exports`. */
 var freeExports =  true && exports && !exports.nodeType && exports;
@@ -19619,10 +23093,10 @@ var isBuffer = nativeIsBuffer || stubFalse;
 
 module.exports = isBuffer;
 
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(440)(module)))
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(441)(module)))
 
 /***/ }),
-/* 440 */
+/* 441 */
 /***/ (function(module, exports) {
 
 module.exports = function(module) {
@@ -19650,7 +23124,7 @@ module.exports = function(module) {
 
 
 /***/ }),
-/* 441 */
+/* 442 */
 /***/ (function(module, exports) {
 
 /**
@@ -19674,12 +23148,12 @@ module.exports = stubFalse;
 
 
 /***/ }),
-/* 442 */
+/* 443 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseIsTypedArray = __webpack_require__(443),
-    baseUnary = __webpack_require__(444),
-    nodeUtil = __webpack_require__(445);
+var baseIsTypedArray = __webpack_require__(444),
+    baseUnary = __webpack_require__(445),
+    nodeUtil = __webpack_require__(446);
 
 /* Node.js helper references. */
 var nodeIsTypedArray = nodeUtil && nodeUtil.isTypedArray;
@@ -19707,11 +23181,11 @@ module.exports = isTypedArray;
 
 
 /***/ }),
-/* 443 */
+/* 444 */
 /***/ (function(module, exports, __webpack_require__) {
 
 var baseGetTag = __webpack_require__(119),
-    isLength = __webpack_require__(438),
+    isLength = __webpack_require__(439),
     isObjectLike = __webpack_require__(123);
 
 /** `Object#toString` result references. */
@@ -19773,7 +23247,7 @@ module.exports = baseIsTypedArray;
 
 
 /***/ }),
-/* 444 */
+/* 445 */
 /***/ (function(module, exports) {
 
 /**
@@ -19793,7 +23267,7 @@ module.exports = baseUnary;
 
 
 /***/ }),
-/* 445 */
+/* 446 */
 /***/ (function(module, exports, __webpack_require__) {
 
 /* WEBPACK VAR INJECTION */(function(module) {var freeGlobal = __webpack_require__(113);
@@ -19827,14 +23301,14 @@ var nodeUtil = (function() {
 
 module.exports = nodeUtil;
 
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(440)(module)))
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(441)(module)))
 
 /***/ }),
-/* 446 */
+/* 447 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var createToPairs = __webpack_require__(447),
-    keys = __webpack_require__(452);
+var createToPairs = __webpack_require__(448),
+    keys = __webpack_require__(453);
 
 /**
  * Creates an array of own enumerable string keyed-value pairs for `object`
@@ -19866,13 +23340,13 @@ module.exports = toPairs;
 
 
 /***/ }),
-/* 447 */
+/* 448 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseToPairs = __webpack_require__(448),
-    getTag = __webpack_require__(430),
-    mapToArray = __webpack_require__(450),
-    setToPairs = __webpack_require__(451);
+var baseToPairs = __webpack_require__(449),
+    getTag = __webpack_require__(431),
+    mapToArray = __webpack_require__(451),
+    setToPairs = __webpack_require__(452);
 
 /** `Object#toString` result references. */
 var mapTag = '[object Map]',
@@ -19902,10 +23376,10 @@ module.exports = createToPairs;
 
 
 /***/ }),
-/* 448 */
+/* 449 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var arrayMap = __webpack_require__(449);
+var arrayMap = __webpack_require__(450);
 
 /**
  * The base implementation of `_.toPairs` and `_.toPairsIn` which creates an array
@@ -19926,7 +23400,7 @@ module.exports = baseToPairs;
 
 
 /***/ }),
-/* 449 */
+/* 450 */
 /***/ (function(module, exports) {
 
 /**
@@ -19953,7 +23427,7 @@ module.exports = arrayMap;
 
 
 /***/ }),
-/* 450 */
+/* 451 */
 /***/ (function(module, exports) {
 
 /**
@@ -19977,7 +23451,7 @@ module.exports = mapToArray;
 
 
 /***/ }),
-/* 451 */
+/* 452 */
 /***/ (function(module, exports) {
 
 /**
@@ -20001,12 +23475,12 @@ module.exports = setToPairs;
 
 
 /***/ }),
-/* 452 */
+/* 453 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var arrayLikeKeys = __webpack_require__(453),
-    baseKeys = __webpack_require__(426),
-    isArrayLike = __webpack_require__(437);
+var arrayLikeKeys = __webpack_require__(454),
+    baseKeys = __webpack_require__(427),
+    isArrayLike = __webpack_require__(438);
 
 /**
  * Creates an array of the own enumerable property names of `object`.
@@ -20044,15 +23518,15 @@ module.exports = keys;
 
 
 /***/ }),
-/* 453 */
+/* 454 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseTimes = __webpack_require__(454),
-    isArguments = __webpack_require__(434),
-    isArray = __webpack_require__(436),
-    isBuffer = __webpack_require__(439),
-    isIndex = __webpack_require__(455),
-    isTypedArray = __webpack_require__(442);
+var baseTimes = __webpack_require__(455),
+    isArguments = __webpack_require__(435),
+    isArray = __webpack_require__(437),
+    isBuffer = __webpack_require__(440),
+    isIndex = __webpack_require__(456),
+    isTypedArray = __webpack_require__(443);
 
 /** Used for built-in method references. */
 var objectProto = Object.prototype;
@@ -20099,7 +23573,7 @@ module.exports = arrayLikeKeys;
 
 
 /***/ }),
-/* 454 */
+/* 455 */
 /***/ (function(module, exports) {
 
 /**
@@ -20125,7 +23599,7 @@ module.exports = baseTimes;
 
 
 /***/ }),
-/* 455 */
+/* 456 */
 /***/ (function(module, exports) {
 
 /** Used as references for various `Number` constants. */
@@ -20156,11 +23630,11 @@ module.exports = isIndex;
 
 
 /***/ }),
-/* 456 */
+/* 457 */
 /***/ (function(module, exports, __webpack_require__) {
 
 var baseGetTag = __webpack_require__(119),
-    getPrototype = __webpack_require__(457),
+    getPrototype = __webpack_require__(458),
     isObjectLike = __webpack_require__(123);
 
 /** `Object#toString` result references. */
@@ -20224,10 +23698,10 @@ module.exports = isPlainObject;
 
 
 /***/ }),
-/* 457 */
+/* 458 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var overArg = __webpack_require__(429);
+var overArg = __webpack_require__(430);
 
 /** Built-in value references. */
 var getPrototype = overArg(Object.getPrototypeOf, Object);
@@ -20236,22 +23710,22 @@ module.exports = getPrototype;
 
 
 /***/ }),
-/* 458 */
+/* 459 */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "default", function() { return xAxis; });
-/* harmony import */ var _fkm_array__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(459);
+/* harmony import */ var _fkm_array__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(460);
 /* harmony import */ var _fkm_array__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_fkm_array__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var d3_array__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(224);
-/* harmony import */ var d3_axis__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(460);
+/* harmony import */ var d3_axis__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(461);
 /* harmony import */ var d3_scale__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(222);
 /* harmony import */ var d3_time__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(349);
 /* harmony import */ var d3_time_format__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(367);
 /* harmony import */ var events__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(108);
 /* harmony import */ var events__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(events__WEBPACK_IMPORTED_MODULE_6__);
-/* harmony import */ var lodash_map__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(464);
+/* harmony import */ var lodash_map__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(465);
 /* harmony import */ var lodash_map__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(lodash_map__WEBPACK_IMPORTED_MODULE_7__);
 /* harmony import */ var lodash_debounce__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(109);
 /* harmony import */ var lodash_debounce__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(lodash_debounce__WEBPACK_IMPORTED_MODULE_8__);
@@ -20304,7 +23778,7 @@ var xAxis = /*#__PURE__*/function (_EventEmitter) {
     key: "parseData",
     value: function parseData() {
       this.dates = this.chart.datasets.map(function (dataset) {
-        return lodash_map__WEBPACK_IMPORTED_MODULE_7___default()(dataset.values, 'x');
+        return dataset.type === 'marching' ? dataset.x : lodash_map__WEBPACK_IMPORTED_MODULE_7___default()(dataset.values, 'x');
       }).reduce(_fkm_array__WEBPACK_IMPORTED_MODULE_0__["concatArrays"], []).filter(_fkm_array__WEBPACK_IMPORTED_MODULE_0__["isDefined"]).filter(_fkm_array__WEBPACK_IMPORTED_MODULE_0__["keepUniqueDates"]).sort(_fkm_array__WEBPACK_IMPORTED_MODULE_0__["ascendingDates"]);
       var boundaries = this.chart.datasets.filter(function (dataset) {
         return dataset.type === 'bars' && dataset.intervalMs > 0;
@@ -20354,18 +23828,18 @@ var xAxis = /*#__PURE__*/function (_EventEmitter) {
 
 
 /***/ }),
-/* 459 */
+/* 460 */
 /***/ (function(module, exports, __webpack_require__) {
 
 !function(t,n){ true?module.exports=n():undefined}(this,(function(){return function(t){var n={};function e(r){if(n[r])return n[r].exports;var u=n[r]={i:r,l:!1,exports:{}};return t[r].call(u.exports,u,u.exports,e),u.l=!0,u.exports}return e.m=t,e.c=n,e.d=function(t,n,r){e.o(t,n)||Object.defineProperty(t,n,{enumerable:!0,get:r})},e.r=function(t){"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(t,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(t,"__esModule",{value:!0})},e.t=function(t,n){if(1&n&&(t=e(t)),8&n)return t;if(4&n&&"object"==typeof t&&t&&t.__esModule)return t;var r=Object.create(null);if(e.r(r),Object.defineProperty(r,"default",{enumerable:!0,value:t}),2&n&&"string"!=typeof t)for(var u in t)e.d(r,u,function(n){return t[n]}.bind(null,u));return r},e.n=function(t){var n=t&&t.__esModule?function(){return t.default}:function(){return t};return e.d(n,"a",n),n},e.o=function(t,n){return Object.prototype.hasOwnProperty.call(t,n)},e.p="",e(e.s=0)}([function(t,n,e){"use strict";e.r(n);var r=e(1);e.d(n,"isDefined",(function(){return r.isDefined})),e.d(n,"isNotEmptyString",(function(){return r.isNotEmptyString})),e.d(n,"keepUniqueValues",(function(){return r.keepUniqueValues})),e.d(n,"keepUniqueDates",(function(){return r.keepUniqueDates}));var u=e(6);e.d(n,"concatArrays",(function(){return u.concatArrays})),e.d(n,"concatNestedArrays",(function(){return u.concatNestedArrays})),e.d(n,"mergeObjects",(function(){return u.mergeObjects})),e.d(n,"sumNumbers",(function(){return u.sumNumbers}));var i=e(11);e.d(n,"ascendingDates",(function(){return i.ascendingDates}))},function(t,n,e){"use strict";e.r(n);var r=e(2);e.d(n,"isDefined",(function(){return r.default}));var u=e(3);e.d(n,"isNotEmptyString",(function(){return u.default}));var i=e(4);e.d(n,"keepUniqueValues",(function(){return i.default}));var o=e(5);e.d(n,"keepUniqueDates",(function(){return o.default}))},function(t,n,e){"use strict";function r(t){return void 0!==t}e.r(n),e.d(n,"default",(function(){return r}))},function(t,n,e){"use strict";function r(t){return""!==t}e.r(n),e.d(n,"default",(function(){return r}))},function(t,n,e){"use strict";function r(t,n,e){return e.indexOf(t)===n}e.r(n),e.d(n,"default",(function(){return r}))},function(t,n,e){"use strict";function r(t,n,e){return e.findIndex((function(n){return n.valueOf()===t.valueOf()}))===n}e.r(n),e.d(n,"default",(function(){return r}))},function(t,n,e){"use strict";e.r(n);var r=e(7);e.d(n,"concatArrays",(function(){return r.default}));var u=e(8);e.d(n,"concatNestedArrays",(function(){return u.default}));var i=e(9);e.d(n,"mergeObjects",(function(){return i.default}));var o=e(10);e.d(n,"sumNumbers",(function(){return o.default}))},function(t,n,e){"use strict";function r(t,n){return t.concat(n)}e.r(n),e.d(n,"default",(function(){return r}))},function(t,n,e){"use strict";function r(t,n){return Array.isArray(n)&&(n=n.reduce(r,[])),t.concat(n)}e.r(n),e.d(n,"default",(function(){return r}))},function(t,n,e){"use strict";function r(t,n){return Object.assign(t,n)}e.r(n),e.d(n,"default",(function(){return r}))},function(t,n,e){"use strict";function r(t,n){return t+n}e.r(n),e.d(n,"default",(function(){return r}))},function(t,n,e){"use strict";e.r(n);var r=e(12);e.d(n,"ascendingDates",(function(){return r.default}))},function(t,n,e){"use strict";function r(t,n){return t.valueOf()-n.valueOf()}e.r(n),e.d(n,"default",(function(){return r}))}])}));
 
 /***/ }),
-/* 460 */
+/* 461 */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _axis__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(461);
+/* harmony import */ var _axis__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(462);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "axisTop", function() { return _axis__WEBPACK_IMPORTED_MODULE_0__["axisTop"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "axisRight", function() { return _axis__WEBPACK_IMPORTED_MODULE_0__["axisRight"]; });
@@ -20378,7 +23852,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 /***/ }),
-/* 461 */
+/* 462 */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -20387,8 +23861,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "axisRight", function() { return axisRight; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "axisBottom", function() { return axisBottom; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "axisLeft", function() { return axisLeft; });
-/* harmony import */ var _array__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(462);
-/* harmony import */ var _identity__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(463);
+/* harmony import */ var _array__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(463);
+/* harmony import */ var _identity__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(464);
 
 
 
@@ -20566,7 +24040,7 @@ function axisLeft(scale) {
 
 
 /***/ }),
-/* 462 */
+/* 463 */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -20576,7 +24050,7 @@ var slice = Array.prototype.slice;
 
 
 /***/ }),
-/* 463 */
+/* 464 */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -20587,13 +24061,13 @@ __webpack_require__.r(__webpack_exports__);
 
 
 /***/ }),
-/* 464 */
+/* 465 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var arrayMap = __webpack_require__(449),
-    baseIteratee = __webpack_require__(465),
-    baseMap = __webpack_require__(508),
-    isArray = __webpack_require__(436);
+var arrayMap = __webpack_require__(450),
+    baseIteratee = __webpack_require__(466),
+    baseMap = __webpack_require__(509),
+    isArray = __webpack_require__(437);
 
 /**
  * Creates an array of values by running each element in `collection` thru
@@ -20646,14 +24120,14 @@ module.exports = map;
 
 
 /***/ }),
-/* 465 */
+/* 466 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseMatches = __webpack_require__(466),
-    baseMatchesProperty = __webpack_require__(490),
-    identity = __webpack_require__(504),
-    isArray = __webpack_require__(436),
-    property = __webpack_require__(505);
+var baseMatches = __webpack_require__(467),
+    baseMatchesProperty = __webpack_require__(491),
+    identity = __webpack_require__(505),
+    isArray = __webpack_require__(437),
+    property = __webpack_require__(506);
 
 /**
  * The base implementation of `_.iteratee`.
@@ -20683,12 +24157,12 @@ module.exports = baseIteratee;
 
 
 /***/ }),
-/* 466 */
+/* 467 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseIsMatch = __webpack_require__(467),
-    getMatchData = __webpack_require__(487),
-    matchesStrictComparable = __webpack_require__(489);
+var baseIsMatch = __webpack_require__(468),
+    getMatchData = __webpack_require__(488),
+    matchesStrictComparable = __webpack_require__(490);
 
 /**
  * The base implementation of `_.matches` which doesn't clone `source`.
@@ -20711,11 +24185,11 @@ module.exports = baseMatches;
 
 
 /***/ }),
-/* 467 */
+/* 468 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var Stack = __webpack_require__(468),
-    baseIsEqual = __webpack_require__(474);
+var Stack = __webpack_require__(469),
+    baseIsEqual = __webpack_require__(475);
 
 /** Used to compose bitmasks for value comparisons. */
 var COMPARE_PARTIAL_FLAG = 1,
@@ -20779,15 +24253,15 @@ module.exports = baseIsMatch;
 
 
 /***/ }),
-/* 468 */
+/* 469 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var ListCache = __webpack_require__(396),
-    stackClear = __webpack_require__(469),
-    stackDelete = __webpack_require__(470),
-    stackGet = __webpack_require__(471),
-    stackHas = __webpack_require__(472),
-    stackSet = __webpack_require__(473);
+var ListCache = __webpack_require__(397),
+    stackClear = __webpack_require__(470),
+    stackDelete = __webpack_require__(471),
+    stackGet = __webpack_require__(472),
+    stackHas = __webpack_require__(473),
+    stackSet = __webpack_require__(474);
 
 /**
  * Creates a stack cache object to store key-value pairs.
@@ -20812,10 +24286,10 @@ module.exports = Stack;
 
 
 /***/ }),
-/* 469 */
+/* 470 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var ListCache = __webpack_require__(396);
+var ListCache = __webpack_require__(397);
 
 /**
  * Removes all key-value entries from the stack.
@@ -20833,7 +24307,7 @@ module.exports = stackClear;
 
 
 /***/ }),
-/* 470 */
+/* 471 */
 /***/ (function(module, exports) {
 
 /**
@@ -20857,7 +24331,7 @@ module.exports = stackDelete;
 
 
 /***/ }),
-/* 471 */
+/* 472 */
 /***/ (function(module, exports) {
 
 /**
@@ -20877,7 +24351,7 @@ module.exports = stackGet;
 
 
 /***/ }),
-/* 472 */
+/* 473 */
 /***/ (function(module, exports) {
 
 /**
@@ -20897,12 +24371,12 @@ module.exports = stackHas;
 
 
 /***/ }),
-/* 473 */
+/* 474 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var ListCache = __webpack_require__(396),
-    Map = __webpack_require__(404),
-    MapCache = __webpack_require__(380);
+var ListCache = __webpack_require__(397),
+    Map = __webpack_require__(405),
+    MapCache = __webpack_require__(381);
 
 /** Used as the size to enable large array optimizations. */
 var LARGE_ARRAY_SIZE = 200;
@@ -20937,10 +24411,10 @@ module.exports = stackSet;
 
 
 /***/ }),
-/* 474 */
+/* 475 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseIsEqualDeep = __webpack_require__(475),
+var baseIsEqualDeep = __webpack_require__(476),
     isObjectLike = __webpack_require__(123);
 
 /**
@@ -20971,17 +24445,17 @@ module.exports = baseIsEqual;
 
 
 /***/ }),
-/* 475 */
+/* 476 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var Stack = __webpack_require__(468),
-    equalArrays = __webpack_require__(476),
-    equalByTag = __webpack_require__(478),
-    equalObjects = __webpack_require__(480),
-    getTag = __webpack_require__(430),
-    isArray = __webpack_require__(436),
-    isBuffer = __webpack_require__(439),
-    isTypedArray = __webpack_require__(442);
+var Stack = __webpack_require__(469),
+    equalArrays = __webpack_require__(477),
+    equalByTag = __webpack_require__(479),
+    equalObjects = __webpack_require__(481),
+    getTag = __webpack_require__(431),
+    isArray = __webpack_require__(437),
+    isBuffer = __webpack_require__(440),
+    isTypedArray = __webpack_require__(443);
 
 /** Used to compose bitmasks for value comparisons. */
 var COMPARE_PARTIAL_FLAG = 1;
@@ -21060,12 +24534,12 @@ module.exports = baseIsEqualDeep;
 
 
 /***/ }),
-/* 476 */
+/* 477 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var SetCache = __webpack_require__(379),
-    arraySome = __webpack_require__(477),
-    cacheHas = __webpack_require__(419);
+var SetCache = __webpack_require__(380),
+    arraySome = __webpack_require__(478),
+    cacheHas = __webpack_require__(420);
 
 /** Used to compose bitmasks for value comparisons. */
 var COMPARE_PARTIAL_FLAG = 1,
@@ -21150,7 +24624,7 @@ module.exports = equalArrays;
 
 
 /***/ }),
-/* 477 */
+/* 478 */
 /***/ (function(module, exports) {
 
 /**
@@ -21179,15 +24653,15 @@ module.exports = arraySome;
 
 
 /***/ }),
-/* 478 */
+/* 479 */
 /***/ (function(module, exports, __webpack_require__) {
 
 var Symbol = __webpack_require__(120),
-    Uint8Array = __webpack_require__(479),
-    eq = __webpack_require__(400),
-    equalArrays = __webpack_require__(476),
-    mapToArray = __webpack_require__(450),
-    setToArray = __webpack_require__(423);
+    Uint8Array = __webpack_require__(480),
+    eq = __webpack_require__(401),
+    equalArrays = __webpack_require__(477),
+    mapToArray = __webpack_require__(451),
+    setToArray = __webpack_require__(424);
 
 /** Used to compose bitmasks for value comparisons. */
 var COMPARE_PARTIAL_FLAG = 1,
@@ -21297,7 +24771,7 @@ module.exports = equalByTag;
 
 
 /***/ }),
-/* 479 */
+/* 480 */
 /***/ (function(module, exports, __webpack_require__) {
 
 var root = __webpack_require__(112);
@@ -21309,10 +24783,10 @@ module.exports = Uint8Array;
 
 
 /***/ }),
-/* 480 */
+/* 481 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var getAllKeys = __webpack_require__(481);
+var getAllKeys = __webpack_require__(482);
 
 /** Used to compose bitmasks for value comparisons. */
 var COMPARE_PARTIAL_FLAG = 1;
@@ -21405,12 +24879,12 @@ module.exports = equalObjects;
 
 
 /***/ }),
-/* 481 */
+/* 482 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseGetAllKeys = __webpack_require__(482),
-    getSymbols = __webpack_require__(484),
-    keys = __webpack_require__(452);
+var baseGetAllKeys = __webpack_require__(483),
+    getSymbols = __webpack_require__(485),
+    keys = __webpack_require__(453);
 
 /**
  * Creates an array of own enumerable property names and symbols of `object`.
@@ -21427,11 +24901,11 @@ module.exports = getAllKeys;
 
 
 /***/ }),
-/* 482 */
+/* 483 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var arrayPush = __webpack_require__(483),
-    isArray = __webpack_require__(436);
+var arrayPush = __webpack_require__(484),
+    isArray = __webpack_require__(437);
 
 /**
  * The base implementation of `getAllKeys` and `getAllKeysIn` which uses
@@ -21453,7 +24927,7 @@ module.exports = baseGetAllKeys;
 
 
 /***/ }),
-/* 483 */
+/* 484 */
 /***/ (function(module, exports) {
 
 /**
@@ -21479,11 +24953,11 @@ module.exports = arrayPush;
 
 
 /***/ }),
-/* 484 */
+/* 485 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var arrayFilter = __webpack_require__(485),
-    stubArray = __webpack_require__(486);
+var arrayFilter = __webpack_require__(486),
+    stubArray = __webpack_require__(487);
 
 /** Used for built-in method references. */
 var objectProto = Object.prototype;
@@ -21515,7 +24989,7 @@ module.exports = getSymbols;
 
 
 /***/ }),
-/* 485 */
+/* 486 */
 /***/ (function(module, exports) {
 
 /**
@@ -21546,7 +25020,7 @@ module.exports = arrayFilter;
 
 
 /***/ }),
-/* 486 */
+/* 487 */
 /***/ (function(module, exports) {
 
 /**
@@ -21575,11 +25049,11 @@ module.exports = stubArray;
 
 
 /***/ }),
-/* 487 */
+/* 488 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var isStrictComparable = __webpack_require__(488),
-    keys = __webpack_require__(452);
+var isStrictComparable = __webpack_require__(489),
+    keys = __webpack_require__(453);
 
 /**
  * Gets the property names, values, and compare flags of `object`.
@@ -21605,7 +25079,7 @@ module.exports = getMatchData;
 
 
 /***/ }),
-/* 488 */
+/* 489 */
 /***/ (function(module, exports, __webpack_require__) {
 
 var isObject = __webpack_require__(110);
@@ -21626,7 +25100,7 @@ module.exports = isStrictComparable;
 
 
 /***/ }),
-/* 489 */
+/* 490 */
 /***/ (function(module, exports) {
 
 /**
@@ -21652,16 +25126,16 @@ module.exports = matchesStrictComparable;
 
 
 /***/ }),
-/* 490 */
+/* 491 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseIsEqual = __webpack_require__(474),
-    get = __webpack_require__(491),
-    hasIn = __webpack_require__(501),
-    isKey = __webpack_require__(494),
-    isStrictComparable = __webpack_require__(488),
-    matchesStrictComparable = __webpack_require__(489),
-    toKey = __webpack_require__(500);
+var baseIsEqual = __webpack_require__(475),
+    get = __webpack_require__(492),
+    hasIn = __webpack_require__(502),
+    isKey = __webpack_require__(495),
+    isStrictComparable = __webpack_require__(489),
+    matchesStrictComparable = __webpack_require__(490),
+    toKey = __webpack_require__(501);
 
 /** Used to compose bitmasks for value comparisons. */
 var COMPARE_PARTIAL_FLAG = 1,
@@ -21691,10 +25165,10 @@ module.exports = baseMatchesProperty;
 
 
 /***/ }),
-/* 491 */
+/* 492 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseGet = __webpack_require__(492);
+var baseGet = __webpack_require__(493);
 
 /**
  * Gets the value at `path` of `object`. If the resolved value is
@@ -21730,11 +25204,11 @@ module.exports = get;
 
 
 /***/ }),
-/* 492 */
+/* 493 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var castPath = __webpack_require__(493),
-    toKey = __webpack_require__(500);
+var castPath = __webpack_require__(494),
+    toKey = __webpack_require__(501);
 
 /**
  * The base implementation of `_.get` without support for default values.
@@ -21760,13 +25234,13 @@ module.exports = baseGet;
 
 
 /***/ }),
-/* 493 */
+/* 494 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var isArray = __webpack_require__(436),
-    isKey = __webpack_require__(494),
-    stringToPath = __webpack_require__(495),
-    toString = __webpack_require__(498);
+var isArray = __webpack_require__(437),
+    isKey = __webpack_require__(495),
+    stringToPath = __webpack_require__(496),
+    toString = __webpack_require__(499);
 
 /**
  * Casts `value` to a path array if it's not one.
@@ -21787,10 +25261,10 @@ module.exports = castPath;
 
 
 /***/ }),
-/* 494 */
+/* 495 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var isArray = __webpack_require__(436),
+var isArray = __webpack_require__(437),
     isSymbol = __webpack_require__(118);
 
 /** Used to match property names within property paths. */
@@ -21822,10 +25296,10 @@ module.exports = isKey;
 
 
 /***/ }),
-/* 495 */
+/* 496 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var memoizeCapped = __webpack_require__(496);
+var memoizeCapped = __webpack_require__(497);
 
 /** Used to match property names within property paths. */
 var rePropName = /[^.[\]]+|\[(?:(-?\d+(?:\.\d+)?)|(["'])((?:(?!\2)[^\\]|\\.)*?)\2)\]|(?=(?:\.|\[\])(?:\.|\[\]|$))/g;
@@ -21855,10 +25329,10 @@ module.exports = stringToPath;
 
 
 /***/ }),
-/* 496 */
+/* 497 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var memoize = __webpack_require__(497);
+var memoize = __webpack_require__(498);
 
 /** Used as the maximum memoize cache size. */
 var MAX_MEMOIZE_SIZE = 500;
@@ -21887,10 +25361,10 @@ module.exports = memoizeCapped;
 
 
 /***/ }),
-/* 497 */
+/* 498 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var MapCache = __webpack_require__(380);
+var MapCache = __webpack_require__(381);
 
 /** Error message constants. */
 var FUNC_ERROR_TEXT = 'Expected a function';
@@ -21966,10 +25440,10 @@ module.exports = memoize;
 
 
 /***/ }),
-/* 498 */
+/* 499 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseToString = __webpack_require__(499);
+var baseToString = __webpack_require__(500);
 
 /**
  * Converts `value` to a string. An empty string is returned for `null`
@@ -22000,12 +25474,12 @@ module.exports = toString;
 
 
 /***/ }),
-/* 499 */
+/* 500 */
 /***/ (function(module, exports, __webpack_require__) {
 
 var Symbol = __webpack_require__(120),
-    arrayMap = __webpack_require__(449),
-    isArray = __webpack_require__(436),
+    arrayMap = __webpack_require__(450),
+    isArray = __webpack_require__(437),
     isSymbol = __webpack_require__(118);
 
 /** Used as references for various `Number` constants. */
@@ -22043,7 +25517,7 @@ module.exports = baseToString;
 
 
 /***/ }),
-/* 500 */
+/* 501 */
 /***/ (function(module, exports, __webpack_require__) {
 
 var isSymbol = __webpack_require__(118);
@@ -22070,11 +25544,11 @@ module.exports = toKey;
 
 
 /***/ }),
-/* 501 */
+/* 502 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseHasIn = __webpack_require__(502),
-    hasPath = __webpack_require__(503);
+var baseHasIn = __webpack_require__(503),
+    hasPath = __webpack_require__(504);
 
 /**
  * Checks if `path` is a direct or inherited property of `object`.
@@ -22110,7 +25584,7 @@ module.exports = hasIn;
 
 
 /***/ }),
-/* 502 */
+/* 503 */
 /***/ (function(module, exports) {
 
 /**
@@ -22129,15 +25603,15 @@ module.exports = baseHasIn;
 
 
 /***/ }),
-/* 503 */
+/* 504 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var castPath = __webpack_require__(493),
-    isArguments = __webpack_require__(434),
-    isArray = __webpack_require__(436),
-    isIndex = __webpack_require__(455),
-    isLength = __webpack_require__(438),
-    toKey = __webpack_require__(500);
+var castPath = __webpack_require__(494),
+    isArguments = __webpack_require__(435),
+    isArray = __webpack_require__(437),
+    isIndex = __webpack_require__(456),
+    isLength = __webpack_require__(439),
+    toKey = __webpack_require__(501);
 
 /**
  * Checks if `path` exists on `object`.
@@ -22174,7 +25648,7 @@ module.exports = hasPath;
 
 
 /***/ }),
-/* 504 */
+/* 505 */
 /***/ (function(module, exports) {
 
 /**
@@ -22201,13 +25675,13 @@ module.exports = identity;
 
 
 /***/ }),
-/* 505 */
+/* 506 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseProperty = __webpack_require__(506),
-    basePropertyDeep = __webpack_require__(507),
-    isKey = __webpack_require__(494),
-    toKey = __webpack_require__(500);
+var baseProperty = __webpack_require__(507),
+    basePropertyDeep = __webpack_require__(508),
+    isKey = __webpack_require__(495),
+    toKey = __webpack_require__(501);
 
 /**
  * Creates a function that returns the value at `path` of a given object.
@@ -22239,7 +25713,7 @@ module.exports = property;
 
 
 /***/ }),
-/* 506 */
+/* 507 */
 /***/ (function(module, exports) {
 
 /**
@@ -22259,10 +25733,10 @@ module.exports = baseProperty;
 
 
 /***/ }),
-/* 507 */
+/* 508 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseGet = __webpack_require__(492);
+var baseGet = __webpack_require__(493);
 
 /**
  * A specialized version of `baseProperty` which supports deep paths.
@@ -22281,11 +25755,11 @@ module.exports = basePropertyDeep;
 
 
 /***/ }),
-/* 508 */
+/* 509 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseEach = __webpack_require__(509),
-    isArrayLike = __webpack_require__(437);
+var baseEach = __webpack_require__(510),
+    isArrayLike = __webpack_require__(438);
 
 /**
  * The base implementation of `_.map` without support for iteratee shorthands.
@@ -22309,11 +25783,11 @@ module.exports = baseMap;
 
 
 /***/ }),
-/* 509 */
+/* 510 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseForOwn = __webpack_require__(510),
-    createBaseEach = __webpack_require__(513);
+var baseForOwn = __webpack_require__(511),
+    createBaseEach = __webpack_require__(514);
 
 /**
  * The base implementation of `_.forEach` without support for iteratee shorthands.
@@ -22329,11 +25803,11 @@ module.exports = baseEach;
 
 
 /***/ }),
-/* 510 */
+/* 511 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseFor = __webpack_require__(511),
-    keys = __webpack_require__(452);
+var baseFor = __webpack_require__(512),
+    keys = __webpack_require__(453);
 
 /**
  * The base implementation of `_.forOwn` without support for iteratee shorthands.
@@ -22351,10 +25825,10 @@ module.exports = baseForOwn;
 
 
 /***/ }),
-/* 511 */
+/* 512 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var createBaseFor = __webpack_require__(512);
+var createBaseFor = __webpack_require__(513);
 
 /**
  * The base implementation of `baseForOwn` which iterates over `object`
@@ -22373,7 +25847,7 @@ module.exports = baseFor;
 
 
 /***/ }),
-/* 512 */
+/* 513 */
 /***/ (function(module, exports) {
 
 /**
@@ -22404,10 +25878,10 @@ module.exports = createBaseFor;
 
 
 /***/ }),
-/* 513 */
+/* 514 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var isArrayLike = __webpack_require__(437);
+var isArrayLike = __webpack_require__(438);
 
 /**
  * Creates a `baseEach` or `baseEachRight` function.
@@ -22442,7 +25916,7 @@ module.exports = createBaseEach;
 
 
 /***/ }),
-/* 514 */
+/* 515 */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -22454,15 +25928,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var d3_scale__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(222);
 /* harmony import */ var events__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(108);
 /* harmony import */ var events__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(events__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var lodash_flattenDeep__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(515);
+/* harmony import */ var lodash_flattenDeep__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(516);
 /* harmony import */ var lodash_flattenDeep__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(lodash_flattenDeep__WEBPACK_IMPORTED_MODULE_3__);
-/* harmony import */ var lodash_isNumber__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(518);
+/* harmony import */ var lodash_isNumber__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(519);
 /* harmony import */ var lodash_isNumber__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(lodash_isNumber__WEBPACK_IMPORTED_MODULE_4__);
-/* harmony import */ var lodash_omit__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(519);
+/* harmony import */ var lodash_omit__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(520);
 /* harmony import */ var lodash_omit__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(lodash_omit__WEBPACK_IMPORTED_MODULE_5__);
-/* harmony import */ var _ticks_value__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(563);
-/* harmony import */ var _grid__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(568);
-/* harmony import */ var _functions_utilities__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(376);
+/* harmony import */ var _ticks_value__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(564);
+/* harmony import */ var _grid__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(569);
+/* harmony import */ var _functions_utilities__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(377);
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -22542,6 +26016,9 @@ var yAxis = /*#__PURE__*/function (_EventEmitter) {
       }).filter(function (dataset) {
         return Object(_functions_utilities__WEBPACK_IMPORTED_MODULE_8__["getDatasetAxis"])(_this2.chart, dataset) === _this2;
       }).map(function (dataset) {
+        if (Array.isArray(dataset.levels)) {
+          return dataset.levels;
+        }
         return dataset.values.map(function (datum) {
           return Object.values(lodash_omit__WEBPACK_IMPORTED_MODULE_5___default()(datum, ['x', 'x1', 'x2']));
         });
@@ -22595,10 +26072,10 @@ var yAxisRight = /*#__PURE__*/function (_yAxis2) {
 }(yAxis);
 
 /***/ }),
-/* 515 */
+/* 516 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseFlatten = __webpack_require__(516);
+var baseFlatten = __webpack_require__(517);
 
 /** Used as references for various `Number` constants. */
 var INFINITY = 1 / 0;
@@ -22626,11 +26103,11 @@ module.exports = flattenDeep;
 
 
 /***/ }),
-/* 516 */
+/* 517 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var arrayPush = __webpack_require__(483),
-    isFlattenable = __webpack_require__(517);
+var arrayPush = __webpack_require__(484),
+    isFlattenable = __webpack_require__(518);
 
 /**
  * The base implementation of `_.flatten` with support for restricting flattening.
@@ -22670,12 +26147,12 @@ module.exports = baseFlatten;
 
 
 /***/ }),
-/* 517 */
+/* 518 */
 /***/ (function(module, exports, __webpack_require__) {
 
 var Symbol = __webpack_require__(120),
-    isArguments = __webpack_require__(434),
-    isArray = __webpack_require__(436);
+    isArguments = __webpack_require__(435),
+    isArray = __webpack_require__(437);
 
 /** Built-in value references. */
 var spreadableSymbol = Symbol ? Symbol.isConcatSpreadable : undefined;
@@ -22696,7 +26173,7 @@ module.exports = isFlattenable;
 
 
 /***/ }),
-/* 518 */
+/* 519 */
 /***/ (function(module, exports, __webpack_require__) {
 
 var baseGetTag = __webpack_require__(119),
@@ -22740,17 +26217,17 @@ module.exports = isNumber;
 
 
 /***/ }),
-/* 519 */
+/* 520 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var arrayMap = __webpack_require__(449),
-    baseClone = __webpack_require__(520),
-    baseUnset = __webpack_require__(550),
-    castPath = __webpack_require__(493),
-    copyObject = __webpack_require__(526),
-    customOmitClone = __webpack_require__(554),
-    flatRest = __webpack_require__(555),
-    getAllKeysIn = __webpack_require__(536);
+var arrayMap = __webpack_require__(450),
+    baseClone = __webpack_require__(521),
+    baseUnset = __webpack_require__(551),
+    castPath = __webpack_require__(494),
+    copyObject = __webpack_require__(527),
+    customOmitClone = __webpack_require__(555),
+    flatRest = __webpack_require__(556),
+    getAllKeysIn = __webpack_require__(537);
 
 /** Used to compose bitmasks for cloning. */
 var CLONE_DEEP_FLAG = 1,
@@ -22803,31 +26280,31 @@ module.exports = omit;
 
 
 /***/ }),
-/* 520 */
+/* 521 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var Stack = __webpack_require__(468),
-    arrayEach = __webpack_require__(521),
-    assignValue = __webpack_require__(522),
-    baseAssign = __webpack_require__(525),
-    baseAssignIn = __webpack_require__(527),
-    cloneBuffer = __webpack_require__(531),
-    copyArray = __webpack_require__(532),
-    copySymbols = __webpack_require__(533),
-    copySymbolsIn = __webpack_require__(534),
-    getAllKeys = __webpack_require__(481),
-    getAllKeysIn = __webpack_require__(536),
-    getTag = __webpack_require__(430),
-    initCloneArray = __webpack_require__(537),
-    initCloneByTag = __webpack_require__(538),
-    initCloneObject = __webpack_require__(544),
-    isArray = __webpack_require__(436),
-    isBuffer = __webpack_require__(439),
-    isMap = __webpack_require__(546),
+var Stack = __webpack_require__(469),
+    arrayEach = __webpack_require__(522),
+    assignValue = __webpack_require__(523),
+    baseAssign = __webpack_require__(526),
+    baseAssignIn = __webpack_require__(528),
+    cloneBuffer = __webpack_require__(532),
+    copyArray = __webpack_require__(533),
+    copySymbols = __webpack_require__(534),
+    copySymbolsIn = __webpack_require__(535),
+    getAllKeys = __webpack_require__(482),
+    getAllKeysIn = __webpack_require__(537),
+    getTag = __webpack_require__(431),
+    initCloneArray = __webpack_require__(538),
+    initCloneByTag = __webpack_require__(539),
+    initCloneObject = __webpack_require__(545),
+    isArray = __webpack_require__(437),
+    isBuffer = __webpack_require__(440),
+    isMap = __webpack_require__(547),
     isObject = __webpack_require__(110),
-    isSet = __webpack_require__(548),
-    keys = __webpack_require__(452),
-    keysIn = __webpack_require__(528);
+    isSet = __webpack_require__(549),
+    keys = __webpack_require__(453),
+    keysIn = __webpack_require__(529);
 
 /** Used to compose bitmasks for cloning. */
 var CLONE_DEEP_FLAG = 1,
@@ -22975,7 +26452,7 @@ module.exports = baseClone;
 
 
 /***/ }),
-/* 521 */
+/* 522 */
 /***/ (function(module, exports) {
 
 /**
@@ -23003,11 +26480,11 @@ module.exports = arrayEach;
 
 
 /***/ }),
-/* 522 */
+/* 523 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseAssignValue = __webpack_require__(523),
-    eq = __webpack_require__(400);
+var baseAssignValue = __webpack_require__(524),
+    eq = __webpack_require__(401);
 
 /** Used for built-in method references. */
 var objectProto = Object.prototype;
@@ -23037,10 +26514,10 @@ module.exports = assignValue;
 
 
 /***/ }),
-/* 523 */
+/* 524 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var defineProperty = __webpack_require__(524);
+var defineProperty = __webpack_require__(525);
 
 /**
  * The base implementation of `assignValue` and `assignMergeValue` without
@@ -23068,10 +26545,10 @@ module.exports = baseAssignValue;
 
 
 /***/ }),
-/* 524 */
+/* 525 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var getNative = __webpack_require__(385);
+var getNative = __webpack_require__(386);
 
 var defineProperty = (function() {
   try {
@@ -23085,11 +26562,11 @@ module.exports = defineProperty;
 
 
 /***/ }),
-/* 525 */
+/* 526 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var copyObject = __webpack_require__(526),
-    keys = __webpack_require__(452);
+var copyObject = __webpack_require__(527),
+    keys = __webpack_require__(453);
 
 /**
  * The base implementation of `_.assign` without support for multiple sources
@@ -23108,11 +26585,11 @@ module.exports = baseAssign;
 
 
 /***/ }),
-/* 526 */
+/* 527 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var assignValue = __webpack_require__(522),
-    baseAssignValue = __webpack_require__(523);
+var assignValue = __webpack_require__(523),
+    baseAssignValue = __webpack_require__(524);
 
 /**
  * Copies properties of `source` to `object`.
@@ -23154,11 +26631,11 @@ module.exports = copyObject;
 
 
 /***/ }),
-/* 527 */
+/* 528 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var copyObject = __webpack_require__(526),
-    keysIn = __webpack_require__(528);
+var copyObject = __webpack_require__(527),
+    keysIn = __webpack_require__(529);
 
 /**
  * The base implementation of `_.assignIn` without support for multiple sources
@@ -23177,12 +26654,12 @@ module.exports = baseAssignIn;
 
 
 /***/ }),
-/* 528 */
+/* 529 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var arrayLikeKeys = __webpack_require__(453),
-    baseKeysIn = __webpack_require__(529),
-    isArrayLike = __webpack_require__(437);
+var arrayLikeKeys = __webpack_require__(454),
+    baseKeysIn = __webpack_require__(530),
+    isArrayLike = __webpack_require__(438);
 
 /**
  * Creates an array of the own and inherited enumerable property names of `object`.
@@ -23215,12 +26692,12 @@ module.exports = keysIn;
 
 
 /***/ }),
-/* 529 */
+/* 530 */
 /***/ (function(module, exports, __webpack_require__) {
 
 var isObject = __webpack_require__(110),
-    isPrototype = __webpack_require__(427),
-    nativeKeysIn = __webpack_require__(530);
+    isPrototype = __webpack_require__(428),
+    nativeKeysIn = __webpack_require__(531);
 
 /** Used for built-in method references. */
 var objectProto = Object.prototype;
@@ -23254,7 +26731,7 @@ module.exports = baseKeysIn;
 
 
 /***/ }),
-/* 530 */
+/* 531 */
 /***/ (function(module, exports) {
 
 /**
@@ -23280,7 +26757,7 @@ module.exports = nativeKeysIn;
 
 
 /***/ }),
-/* 531 */
+/* 532 */
 /***/ (function(module, exports, __webpack_require__) {
 
 /* WEBPACK VAR INJECTION */(function(module) {var root = __webpack_require__(112);
@@ -23319,10 +26796,10 @@ function cloneBuffer(buffer, isDeep) {
 
 module.exports = cloneBuffer;
 
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(440)(module)))
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(441)(module)))
 
 /***/ }),
-/* 532 */
+/* 533 */
 /***/ (function(module, exports) {
 
 /**
@@ -23348,11 +26825,11 @@ module.exports = copyArray;
 
 
 /***/ }),
-/* 533 */
+/* 534 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var copyObject = __webpack_require__(526),
-    getSymbols = __webpack_require__(484);
+var copyObject = __webpack_require__(527),
+    getSymbols = __webpack_require__(485);
 
 /**
  * Copies own symbols of `source` to `object`.
@@ -23370,11 +26847,11 @@ module.exports = copySymbols;
 
 
 /***/ }),
-/* 534 */
+/* 535 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var copyObject = __webpack_require__(526),
-    getSymbolsIn = __webpack_require__(535);
+var copyObject = __webpack_require__(527),
+    getSymbolsIn = __webpack_require__(536);
 
 /**
  * Copies own and inherited symbols of `source` to `object`.
@@ -23392,13 +26869,13 @@ module.exports = copySymbolsIn;
 
 
 /***/ }),
-/* 535 */
+/* 536 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var arrayPush = __webpack_require__(483),
-    getPrototype = __webpack_require__(457),
-    getSymbols = __webpack_require__(484),
-    stubArray = __webpack_require__(486);
+var arrayPush = __webpack_require__(484),
+    getPrototype = __webpack_require__(458),
+    getSymbols = __webpack_require__(485),
+    stubArray = __webpack_require__(487);
 
 /* Built-in method references for those with the same name as other `lodash` methods. */
 var nativeGetSymbols = Object.getOwnPropertySymbols;
@@ -23423,12 +26900,12 @@ module.exports = getSymbolsIn;
 
 
 /***/ }),
-/* 536 */
+/* 537 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseGetAllKeys = __webpack_require__(482),
-    getSymbolsIn = __webpack_require__(535),
-    keysIn = __webpack_require__(528);
+var baseGetAllKeys = __webpack_require__(483),
+    getSymbolsIn = __webpack_require__(536),
+    keysIn = __webpack_require__(529);
 
 /**
  * Creates an array of own and inherited enumerable property names and
@@ -23446,7 +26923,7 @@ module.exports = getAllKeysIn;
 
 
 /***/ }),
-/* 537 */
+/* 538 */
 /***/ (function(module, exports) {
 
 /** Used for built-in method references. */
@@ -23478,14 +26955,14 @@ module.exports = initCloneArray;
 
 
 /***/ }),
-/* 538 */
+/* 539 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var cloneArrayBuffer = __webpack_require__(539),
-    cloneDataView = __webpack_require__(540),
-    cloneRegExp = __webpack_require__(541),
-    cloneSymbol = __webpack_require__(542),
-    cloneTypedArray = __webpack_require__(543);
+var cloneArrayBuffer = __webpack_require__(540),
+    cloneDataView = __webpack_require__(541),
+    cloneRegExp = __webpack_require__(542),
+    cloneSymbol = __webpack_require__(543),
+    cloneTypedArray = __webpack_require__(544);
 
 /** `Object#toString` result references. */
 var boolTag = '[object Boolean]',
@@ -23561,10 +27038,10 @@ module.exports = initCloneByTag;
 
 
 /***/ }),
-/* 539 */
+/* 540 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var Uint8Array = __webpack_require__(479);
+var Uint8Array = __webpack_require__(480);
 
 /**
  * Creates a clone of `arrayBuffer`.
@@ -23583,10 +27060,10 @@ module.exports = cloneArrayBuffer;
 
 
 /***/ }),
-/* 540 */
+/* 541 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var cloneArrayBuffer = __webpack_require__(539);
+var cloneArrayBuffer = __webpack_require__(540);
 
 /**
  * Creates a clone of `dataView`.
@@ -23605,7 +27082,7 @@ module.exports = cloneDataView;
 
 
 /***/ }),
-/* 541 */
+/* 542 */
 /***/ (function(module, exports) {
 
 /** Used to match `RegExp` flags from their coerced string values. */
@@ -23628,7 +27105,7 @@ module.exports = cloneRegExp;
 
 
 /***/ }),
-/* 542 */
+/* 543 */
 /***/ (function(module, exports, __webpack_require__) {
 
 var Symbol = __webpack_require__(120);
@@ -23652,10 +27129,10 @@ module.exports = cloneSymbol;
 
 
 /***/ }),
-/* 543 */
+/* 544 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var cloneArrayBuffer = __webpack_require__(539);
+var cloneArrayBuffer = __webpack_require__(540);
 
 /**
  * Creates a clone of `typedArray`.
@@ -23674,12 +27151,12 @@ module.exports = cloneTypedArray;
 
 
 /***/ }),
-/* 544 */
+/* 545 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseCreate = __webpack_require__(545),
-    getPrototype = __webpack_require__(457),
-    isPrototype = __webpack_require__(427);
+var baseCreate = __webpack_require__(546),
+    getPrototype = __webpack_require__(458),
+    isPrototype = __webpack_require__(428);
 
 /**
  * Initializes an object clone.
@@ -23698,7 +27175,7 @@ module.exports = initCloneObject;
 
 
 /***/ }),
-/* 545 */
+/* 546 */
 /***/ (function(module, exports, __webpack_require__) {
 
 var isObject = __webpack_require__(110);
@@ -23734,12 +27211,12 @@ module.exports = baseCreate;
 
 
 /***/ }),
-/* 546 */
+/* 547 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseIsMap = __webpack_require__(547),
-    baseUnary = __webpack_require__(444),
-    nodeUtil = __webpack_require__(445);
+var baseIsMap = __webpack_require__(548),
+    baseUnary = __webpack_require__(445),
+    nodeUtil = __webpack_require__(446);
 
 /* Node.js helper references. */
 var nodeIsMap = nodeUtil && nodeUtil.isMap;
@@ -23767,10 +27244,10 @@ module.exports = isMap;
 
 
 /***/ }),
-/* 547 */
+/* 548 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var getTag = __webpack_require__(430),
+var getTag = __webpack_require__(431),
     isObjectLike = __webpack_require__(123);
 
 /** `Object#toString` result references. */
@@ -23791,12 +27268,12 @@ module.exports = baseIsMap;
 
 
 /***/ }),
-/* 548 */
+/* 549 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseIsSet = __webpack_require__(549),
-    baseUnary = __webpack_require__(444),
-    nodeUtil = __webpack_require__(445);
+var baseIsSet = __webpack_require__(550),
+    baseUnary = __webpack_require__(445),
+    nodeUtil = __webpack_require__(446);
 
 /* Node.js helper references. */
 var nodeIsSet = nodeUtil && nodeUtil.isSet;
@@ -23824,10 +27301,10 @@ module.exports = isSet;
 
 
 /***/ }),
-/* 549 */
+/* 550 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var getTag = __webpack_require__(430),
+var getTag = __webpack_require__(431),
     isObjectLike = __webpack_require__(123);
 
 /** `Object#toString` result references. */
@@ -23848,13 +27325,13 @@ module.exports = baseIsSet;
 
 
 /***/ }),
-/* 550 */
+/* 551 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var castPath = __webpack_require__(493),
-    last = __webpack_require__(551),
-    parent = __webpack_require__(552),
-    toKey = __webpack_require__(500);
+var castPath = __webpack_require__(494),
+    last = __webpack_require__(552),
+    parent = __webpack_require__(553),
+    toKey = __webpack_require__(501);
 
 /** Used for built-in method references. */
 var objectProto = Object.prototype;
@@ -23906,7 +27383,7 @@ module.exports = baseUnset;
 
 
 /***/ }),
-/* 551 */
+/* 552 */
 /***/ (function(module, exports) {
 
 /**
@@ -23932,11 +27409,11 @@ module.exports = last;
 
 
 /***/ }),
-/* 552 */
+/* 553 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseGet = __webpack_require__(492),
-    baseSlice = __webpack_require__(553);
+var baseGet = __webpack_require__(493),
+    baseSlice = __webpack_require__(554);
 
 /**
  * Gets the parent value at `path` of `object`.
@@ -23954,7 +27431,7 @@ module.exports = parent;
 
 
 /***/ }),
-/* 553 */
+/* 554 */
 /***/ (function(module, exports) {
 
 /**
@@ -23991,10 +27468,10 @@ module.exports = baseSlice;
 
 
 /***/ }),
-/* 554 */
+/* 555 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var isPlainObject = __webpack_require__(456);
+var isPlainObject = __webpack_require__(457);
 
 /**
  * Used by `_.omit` to customize its `_.cloneDeep` use to only clone plain
@@ -24013,12 +27490,12 @@ module.exports = customOmitClone;
 
 
 /***/ }),
-/* 555 */
+/* 556 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var flatten = __webpack_require__(556),
-    overRest = __webpack_require__(557),
-    setToString = __webpack_require__(559);
+var flatten = __webpack_require__(557),
+    overRest = __webpack_require__(558),
+    setToString = __webpack_require__(560);
 
 /**
  * A specialized version of `baseRest` which flattens the rest array.
@@ -24035,10 +27512,10 @@ module.exports = flatRest;
 
 
 /***/ }),
-/* 556 */
+/* 557 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseFlatten = __webpack_require__(516);
+var baseFlatten = __webpack_require__(517);
 
 /**
  * Flattens `array` a single level deep.
@@ -24063,10 +27540,10 @@ module.exports = flatten;
 
 
 /***/ }),
-/* 557 */
+/* 558 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var apply = __webpack_require__(558);
+var apply = __webpack_require__(559);
 
 /* Built-in method references for those with the same name as other `lodash` methods. */
 var nativeMax = Math.max;
@@ -24105,7 +27582,7 @@ module.exports = overRest;
 
 
 /***/ }),
-/* 558 */
+/* 559 */
 /***/ (function(module, exports) {
 
 /**
@@ -24132,11 +27609,11 @@ module.exports = apply;
 
 
 /***/ }),
-/* 559 */
+/* 560 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var baseSetToString = __webpack_require__(560),
-    shortOut = __webpack_require__(562);
+var baseSetToString = __webpack_require__(561),
+    shortOut = __webpack_require__(563);
 
 /**
  * Sets the `toString` method of `func` to return `string`.
@@ -24152,12 +27629,12 @@ module.exports = setToString;
 
 
 /***/ }),
-/* 560 */
+/* 561 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var constant = __webpack_require__(561),
-    defineProperty = __webpack_require__(524),
-    identity = __webpack_require__(504);
+var constant = __webpack_require__(562),
+    defineProperty = __webpack_require__(525),
+    identity = __webpack_require__(505);
 
 /**
  * The base implementation of `setToString` without support for hot loop shorting.
@@ -24180,7 +27657,7 @@ module.exports = baseSetToString;
 
 
 /***/ }),
-/* 561 */
+/* 562 */
 /***/ (function(module, exports) {
 
 /**
@@ -24212,7 +27689,7 @@ module.exports = constant;
 
 
 /***/ }),
-/* 562 */
+/* 563 */
 /***/ (function(module, exports) {
 
 /** Used to detect hot functions by number of calls within a span of milliseconds. */
@@ -24255,23 +27732,23 @@ module.exports = shortOut;
 
 
 /***/ }),
-/* 563 */
+/* 564 */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "default", function() { return ValueTicks; });
 /* harmony import */ var d3_format__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(324);
-/* harmony import */ var d3_axis__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(460);
+/* harmony import */ var d3_axis__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(461);
 /* harmony import */ var events__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(108);
 /* harmony import */ var events__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(events__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var lodash_isString__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(564);
+/* harmony import */ var lodash_isString__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(565);
 /* harmony import */ var lodash_isString__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(lodash_isString__WEBPACK_IMPORTED_MODULE_3__);
-/* harmony import */ var lodash_pullAll__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(565);
+/* harmony import */ var lodash_pullAll__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(566);
 /* harmony import */ var lodash_pullAll__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(lodash_pullAll__WEBPACK_IMPORTED_MODULE_4__);
 /* harmony import */ var lodash_debounce__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(109);
 /* harmony import */ var lodash_debounce__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(lodash_debounce__WEBPACK_IMPORTED_MODULE_5__);
-/* harmony import */ var _functions_utilities__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(376);
+/* harmony import */ var _functions_utilities__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(377);
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
@@ -24334,12 +27811,15 @@ var ValueTicks = /*#__PURE__*/function (_EventEmitter) {
       } else {
         this.formatter = tickFormat || null;
       }
-      this.majorValues = Object(_functions_utilities__WEBPACK_IMPORTED_MODULE_6__["calculateTickRange"])({
+      this.majorValues = this.axis.isPressure ? this.axis.scale.ticks() : Object(_functions_utilities__WEBPACK_IMPORTED_MODULE_6__["calculateTickRange"])({
         zero: this.axis.config.zero || 0,
         interval: this.config.major.interval || 1,
         domain: this.axis.domain
       });
-      if (this.config.minor) {
+      if (this.axis.isPressure) {
+        this.minorValues = null;
+        this.minorGroup.html(null);
+      } else if (this.config.minor) {
         this.minorValues = lodash_pullAll__WEBPACK_IMPORTED_MODULE_4___default()(Object(_functions_utilities__WEBPACK_IMPORTED_MODULE_6__["calculateTickRange"])({
           zero: this.axis.config.zero || 0,
           interval: this.config.minor.interval || (this.config.major.interval || 1) / 5,
@@ -24402,11 +27882,11 @@ var ValueTicks = /*#__PURE__*/function (_EventEmitter) {
 
 
 /***/ }),
-/* 564 */
+/* 565 */
 /***/ (function(module, exports, __webpack_require__) {
 
 var baseGetTag = __webpack_require__(119),
-    isArray = __webpack_require__(436),
+    isArray = __webpack_require__(437),
     isObjectLike = __webpack_require__(123);
 
 /** `Object#toString` result references. */
@@ -24438,10 +27918,10 @@ module.exports = isString;
 
 
 /***/ }),
-/* 565 */
+/* 566 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var basePullAll = __webpack_require__(566);
+var basePullAll = __webpack_require__(567);
 
 /**
  * This method is like `_.pull` except that it accepts an array of values to remove.
@@ -24473,14 +27953,14 @@ module.exports = pullAll;
 
 
 /***/ }),
-/* 566 */
+/* 567 */
 /***/ (function(module, exports, __webpack_require__) {
 
-var arrayMap = __webpack_require__(449),
-    baseIndexOf = __webpack_require__(414),
-    baseIndexOfWith = __webpack_require__(567),
-    baseUnary = __webpack_require__(444),
-    copyArray = __webpack_require__(532);
+var arrayMap = __webpack_require__(450),
+    baseIndexOf = __webpack_require__(415),
+    baseIndexOfWith = __webpack_require__(568),
+    baseUnary = __webpack_require__(445),
+    copyArray = __webpack_require__(533);
 
 /** Used for built-in method references. */
 var arrayProto = Array.prototype;
@@ -24530,7 +28010,7 @@ module.exports = basePullAll;
 
 
 /***/ }),
-/* 567 */
+/* 568 */
 /***/ (function(module, exports) {
 
 /**
@@ -24559,16 +28039,16 @@ module.exports = baseIndexOfWith;
 
 
 /***/ }),
-/* 568 */
+/* 569 */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "default", function() { return Grid; });
-/* harmony import */ var d3_axis__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(460);
+/* harmony import */ var d3_axis__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(461);
 /* harmony import */ var lodash_debounce__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(109);
 /* harmony import */ var lodash_debounce__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(lodash_debounce__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _functions_utilities__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(376);
+/* harmony import */ var _functions_utilities__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(377);
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
@@ -24599,7 +28079,7 @@ var Grid = /*#__PURE__*/function () {
         this.group.html(null);
         return;
       }
-      this.values = Object(_functions_utilities__WEBPACK_IMPORTED_MODULE_2__["calculateTickRange"])({
+      this.values = this.axis.isPressure ? this.axis.scale.ticks() : Object(_functions_utilities__WEBPACK_IMPORTED_MODULE_2__["calculateTickRange"])({
         zero: this.axis.config.zero || 0,
         interval: this.config.ticks.major.interval || 1,
         domain: this.axis.domain
@@ -24624,7 +28104,7 @@ var Grid = /*#__PURE__*/function () {
 
 
 /***/ }),
-/* 569 */
+/* 570 */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -24634,7 +28114,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var d3_time_format__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(367);
 /* harmony import */ var lodash_debounce__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(109);
 /* harmony import */ var lodash_debounce__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(lodash_debounce__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _functions_utilities__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(376);
+/* harmony import */ var _functions_utilities__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(377);
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
 function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
@@ -24648,7 +28128,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
 
 // Local Dependencies
 
-var TYPES_IGNORE = ['static', 'area'];
+var TYPES_IGNORE = ['static', 'area', 'marching'];
 var Tooltip = /*#__PURE__*/function () {
   function Tooltip(chart, config) {
     var _this = this;
@@ -24795,7 +28275,7 @@ var Tooltip = /*#__PURE__*/function () {
 
 
 /***/ }),
-/* 570 */
+/* 571 */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -24840,7 +28320,7 @@ var Frame = /*#__PURE__*/function () {
 
 
 /***/ }),
-/* 571 */
+/* 572 */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";

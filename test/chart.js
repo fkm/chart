@@ -194,6 +194,105 @@ describe('Chart lifecycle', function () {
 			.map(node => node.textContent), ['01:00', '03:00']);
 	});
 
+	it('draws marching grids and terrain on a linear axis', function () {
+		let start = Date.UTC(2025, 0, 1);
+		let dates = Array.from({ length: 6 }, (_, index) => new Date(start + index * 3600000));
+		let dataset = {
+			key: 'cloud', type: 'marching', x: dates, levels: [0, 1, 2, 3],
+			values: [0, 40, 80, 100].map(value => Array(6).fill(value)),
+			terrain: 0.5,
+		};
+		let points = path => Array.from(path.matchAll(/[ML]([^,]+),([^MLZ]+)/g),
+			match => [Number(match[1]), Number(match[2])]);
+		chart.yAxisLeft.config.min = 0;
+		chart.yAxisLeft.config.max = 3;
+		chart.setDatasets([dataset]);
+		chart.datasetRenderer.draw.flush();
+		assert.deepStrictEqual(chart.xAxis.domain.map(Number), [start, start + 5 * 3600000]);
+		assert.deepStrictEqual(chart.yAxisLeft.domain, [0, 3]);
+		assert.strictEqual(chart.yAxisLeft.scale(0), chart.innerHeight);
+		assert.strictEqual(chart.yAxisLeft.scale(3), 0);
+		assert.strictEqual(chart.yAxisLeft.scale(1.5), chart.innerHeight / 2);
+		let bands = document.querySelectorAll('.dataset__marching__band');
+		assert.strictEqual(bands.length, 4);
+		for (let band of bands) {
+			let vertices = points(band.getAttribute('d'));
+			assert.ok(vertices.length > 0);
+			assert.ok(vertices.every(([, y]) => y >= 0 && y <= chart.innerHeight));
+			assert.strictEqual(band.getAttribute('fill-rule'), 'evenodd');
+		}
+		let firstBand = points(bands[0].getAttribute('d'));
+		assert.ok(firstBand.every(([, y]) =>
+			Math.abs(y - chart.yAxisLeft.scale(0.5)) < 1e-8 ||
+			Math.abs(y - chart.yAxisLeft.scale(1)) < 1e-8));
+		assert.ok(firstBand.some(([, y]) => Math.abs(y - chart.yAxisLeft.scale(0.5)) < 1e-8));
+		assert.ok(firstBand.some(([, y]) => Math.abs(y - chart.yAxisLeft.scale(1)) < 1e-8));
+		let terrain = document.querySelector('.dataset__marching__terrain');
+		assert.strictEqual(document.querySelector('.dataset__marching').lastElementChild, terrain);
+		assert.strictEqual(terrain.getAttribute('fill'), '#8b6b4a');
+		let vertices = points(terrain.getAttribute('d'));
+		assert.strictEqual(vertices.length, 12);
+		assert.ok(vertices.slice(0, 6).every(([, y]) => y === chart.yAxisLeft.scale(0.5)));
+		assert.ok(vertices.slice(6).every(([, y]) => y === chart.yAxisLeft.scale(0)));
+
+		let terrainValues = [0, 0.5, 1, 1.5, 2, 3];
+		chart.setDatasets([{ ...dataset, terrain: terrainValues }]);
+		chart.datasetRenderer.draw.flush();
+		vertices = points(document.querySelector('.dataset__marching__terrain').getAttribute('d'));
+		assert.deepStrictEqual(vertices.slice(0, 6).map(([x]) => x),
+			dates.map(date => chart.xAxis.scale(date)));
+		assert.deepStrictEqual(vertices.slice(0, 6).map(([, y]) => y),
+			terrainValues.map(value => chart.yAxisLeft.scale(value)));
+		assert.ok(vertices.slice(6).every(([, y]) => y === chart.yAxisLeft.scale(0)));
+
+		let withoutTerrain = { ...dataset };
+		delete withoutTerrain.terrain;
+		chart.setDatasets([withoutTerrain]);
+		chart.datasetRenderer.draw.flush();
+		assert.strictEqual(document.querySelector('.dataset__marching__terrain'), null);
+		chart.emit('glassmove', { x: chart.xAxis.scale(dates[1]), y: 10 });
+		assert.strictEqual(document.querySelectorAll('.tooltip__list dd').length, 0);
+		chart.yAxisLeft.ticks.draw.flush();
+		chart.yAxisLeft.grid.draw.flush();
+		assert.ok(Array.from(document.querySelectorAll('.ticks__y__left__major .tick'))
+			.every(tick => !tick.getAttribute('transform').includes('NaN')));
+		let path = document.querySelector('.dataset__marching__band').getAttribute('d');
+		Object.defineProperty(chart.container.node(), 'offsetWidth', { value: 700 });
+		chart.update();
+		chart.update.flush();
+		chart.datasetRenderer.draw.flush();
+		assert.notStrictEqual(document.querySelector('.dataset__marching__band').getAttribute('d'), path);
+		chart.setDatasets([{ key: 'line', type: 'line', color: 'red', values: [
+			{ x: dates[0], y: 1 }, { x: dates[1], y: 3 },
+		] }]);
+		chart.datasetRenderer.draw.flush();
+		assert.ok(chart.yAxisLeft.scale(1) > chart.yAxisLeft.scale(3));
+		assert.strictEqual(document.querySelector('.dataset__marching'), null);
+	});
+
+	it('uses a separate linear axis for marching grids', function () {
+		let dates = Array.from({ length: 6 }, (_, index) =>
+			new Date(Date.UTC(2025, 0, 1, index)));
+		chart.setDatasets([
+			{ key: 'temperature', label: 'Temperature', type: 'line', color: 'red', values: [
+				{ x: dates[0], y: 10 }, { x: dates[1], y: 30 },
+			] },
+			{ key: 'cloud', type: 'marching', unit: 'mm', x: dates,
+				levels: [0, 1, 2, 3], values: [0, 40, 80, 100].map(value => Array(6).fill(value)) },
+		]);
+		chart.datasetRenderer.draw.flush();
+		assert.deepStrictEqual(chart.yAxisRight.domain, [-1, 4]);
+		assert.ok(chart.yAxisRight.scale(0) > chart.yAxisRight.scale(3));
+		assert.ok(document.querySelectorAll('.dataset__marching__band')[3].getAttribute('d'));
+		let firstBand = document.querySelector('.dataset__marching__band').getAttribute('d');
+		let firstY = Number(firstBand.match(/^M[^,]+,([^LZ]+)/)[1]);
+		assert.ok(Math.abs(firstY - chart.yAxisRight.scale(0.5)) < 1e-8 ||
+			Math.abs(firstY - chart.yAxisRight.scale(1)) < 1e-8);
+		chart.emit('glassmove', { x: chart.xAxis.scale(dates[0]), y: 10 });
+		assert.strictEqual(document.querySelector('.tooltip__list dd').textContent, '10');
+		assert.strictEqual(document.querySelectorAll('.tooltip__list dd').length, 1);
+	});
+
 	it('cancels pending work on destroy', function (done) {
 		chart.setDatasets([{ key: 'test', type: 'line', color: 'red',
 			values: [{ x: new Date(), y: 1 }] }]);

@@ -70,5 +70,16 @@ first interval's start. For hourly sunshine duration, use `intervalMs: 3600000`.
 Without `intervalMs`, bars retain their original band-scale positioning.
 Missing numeric values are omitted rather than shown as zero.
 
+## Pressure contours
+
+A `marching` dataset accepts `x` as an array of dates, `levels` as pressure
+values in hPa, and `values` as rows corresponding to levels and columns to
+dates. Optional `thresholds`, `colors`, and `surfacePressure` configure the
+bands and terrain mask. Missing grid values are treated as zero.
+
+An axis containing a marching dataset uses a logarithmic pressure scale, with
+high pressure at the bottom. Other datasets assigned to that axis share the
+same scale. Marching datasets do not appear in the point-value tooltip.
+
 ## License
 Copyright 2020 Florian Mäder - Permission granted under the [MIT license](LICENSE).
