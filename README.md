@@ -8,5 +8,67 @@ Chart widget built around D3.
 * `let chart = new Chart(config);`
 * `chart.setDatasets(datasets);`
 
+## Time axis and tooltip
+
+Dates must be JavaScript `Date` objects representing actual instants. By default,
+the x-axis shows monthly ticks in the browser's local timezone and
+`tooltip.format` accepts a D3 time-format string. Applications can provide
+callbacks to control tick locations and format dates in another timezone:
+
+```js
+const dateLabel = new Intl.DateTimeFormat('de-CH', {
+	timeZone: 'Europe/Berlin',
+	day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit',
+	timeZoneName: 'shortOffset',
+});
+
+const config = {
+	// Other chart settings, including container, padding and yAxisLeft.
+	xAxis: {
+		tickValues: (domain, dates, width) => dates.filter((date, index) => {
+			const spacing = Math.max(1, Math.ceil(dates.length / (width / 90)));
+			return index % spacing === 0;
+		}),
+		tickFormat: date => dateLabel.format(date),
+	},
+	tooltip: {
+		width: 250, radius: 4, margin: 10,
+		format: date => dateLabel.format(date),
+	},
+};
+```
+
+`tickValues` receives the time domain, sorted sample dates and plot width in
+pixels and returns an array of `Date` objects. `tickFormat` and a function
+`tooltip.format` receive a `Date` and return a label. Callbacks are responsible
+for timezone-aware tick selection and formatting; elapsed instants remain
+unchanged across daylight-saving transitions.
+
+## Y axes
+
+Set `yAxisRight.unit` and match it with a dataset's `unit` to use the right
+axis. Other datasets use the left axis. Each axis needs its own `ticks` config;
+the unit may also be included in dataset labels for the tooltip.
+
+```js
+config.yAxisRight = {
+	unit: 'mm',
+	ticks: { major: { interval: 1, showLabels: true } },
+};
+const datasets = [
+	getLineSet(data, { key: 'temperature', label: 'Temperature (°C)', color: 'red' }),
+	getLineSet(data, { key: 'rain', label: 'Precipitation (mm)', color: 'blue', unit: 'mm' }),
+];
+```
+
+## Hourly interval bars
+
+`getBarSet(data, { key, color, intervalMs })` supports an optional positive
+duration in milliseconds. Each bar spans from `date - intervalMs` to `date`,
+and the tooltip selects the interval-ending `date`. The x-axis includes the
+first interval's start. For hourly sunshine duration, use `intervalMs: 3600000`.
+Without `intervalMs`, bars retain their original band-scale positioning.
+Missing numeric values are omitted rather than shown as zero.
+
 ## License
 Copyright 2020 Florian Mäder - Permission granted under the [MIT license](LICENSE).
