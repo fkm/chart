@@ -1,8 +1,13 @@
+// Node Dependencies
 import assert from 'assert';
+
+// NPM Dependencies
 import { JSDOM } from 'jsdom';
 
+// Local Dependencies
 import Chart from '../lib/classes/chart';
 import { getBarSet } from '../lib/functions/get-dataset';
+
 
 describe('Chart lifecycle', function () {
 	let dom;

@@ -1,7 +1,10 @@
+// Node Dependencies
 import assert from 'assert';
 import EventEmitter from 'events';
 
+// Local Dependencies
 import Datasets from '../lib/classes/datasets';
+
 
 describe('Datasets', function () {
 	it('shares datasets with chart listeners and draws them', function () {
