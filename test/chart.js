@@ -176,6 +176,27 @@ describe('Chart lifecycle', function () {
 		assert.ok(+bars[0].getAttribute('width') > 0);
 	});
 
+	it('supports fixed domains and reversed axes for clipped bars', function () {
+		let first = new Date('2025-03-30T00:00:00Z');
+		let second = new Date('2025-03-30T01:00:00Z');
+		chart.yAxisLeft.config.domain = [0, 60];
+		chart.yAxisLeft.config.reverse = true;
+		chart.setDatasets([{ key: 'sunshine', type: 'bars', color: 'gold', values: [
+			{ x: first, y1: 0, y2: 75 }, { x: second, y1: 0, y2: 30 },
+		] }]);
+		chart.datasetRenderer.draw.flush();
+
+		assert.deepStrictEqual(chart.yAxisLeft.domain, [0, 60]);
+		assert.strictEqual(chart.yAxisLeft.scale(0), 0);
+		assert.strictEqual(chart.yAxisLeft.scale(60), chart.innerHeight);
+		let bars = document.querySelectorAll('.dataset__bars');
+		assert.strictEqual(chart.datasets[0].values[0].y2, 75);
+		assert.strictEqual(+bars[0].getAttribute('y'), 0);
+		assert.ok(+bars[0].getAttribute('height') > chart.innerHeight);
+		assert.strictEqual(bars[0].getAttribute('clip-path'), 'url(#clip--test)');
+		assert.strictEqual(+bars[1].getAttribute('height'), chart.yAxisLeft.scale(30));
+	});
+
 	it('uses timezone callbacks across the spring DST transition', function () {
 		let format = new Intl.DateTimeFormat('en-GB', {
 			timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',

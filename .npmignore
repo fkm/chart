@@ -1,0 +1,8 @@
+.directory
+.DS_Store
+Thumbs.db
+/node_modules/
+/coverage/
+/.nyc_output/
+/dist/*
+!/dist/bundle.mjs

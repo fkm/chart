@@ -8,6 +8,14 @@ Chart widget built around D3.
 * `let chart = new Chart(config);`
 * `chart.setDatasets(datasets);`
 
+## Building
+
+Use Node.js 22.12 or newer and run `npm install` followed by `npm run build`
+to create the untracked `dist/bundle.mjs` ES module for modern browsers.
+The package supports ESM imports; UMD, CommonJS and the `chart` browser global
+are no longer supported. `npm pack` builds the module before packaging it.
+Run `npm run test:build` after building to check the package and module.
+
 ## Time axis and tooltip
 
 Dates must be JavaScript `Date` objects representing actual instants. By default,
@@ -50,10 +58,19 @@ Set `yAxisRight.unit` and match it with a dataset's `unit` to use the right
 axis. Other datasets use the left axis. Each axis needs its own `ticks` config;
 the unit may also be included in dataset labels for the tooltip.
 
+An axis can use a fixed domain and reversed vertical direction. `domain` fixes
+the exact scale endpoints, while `reverse: true` places its minimum at the top
+of the plot. Values outside a fixed domain are clipped to the plot area.
+
 ```js
 config.yAxisRight = {
 	unit: 'mm',
 	ticks: { major: { interval: 1, showLabels: true } },
+};
+config.yAxisLeft = {
+	domain: [0, 60],
+	reverse: true,
+	ticks: { major: { interval: 15, showLabels: true } },
 };
 const datasets = [
 	getLineSet(data, { key: 'temperature', label: 'Temperature (°C)', color: 'red' }),
