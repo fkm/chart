@@ -67,7 +67,34 @@ describe('Chart lifecycle', function () {
 		chart.emit('glassmove', { x: 0, y: 10 });
 		let circles = document.querySelectorAll('.tooltip__circle');
 		assert.strictEqual(circles.length, 2);
-		assert.strictEqual(+circles[1].getAttribute('cy'), chart.yAxisRight.scale(2));
+		let rain = document.querySelector('.tooltip__circle[fill="blue"]');
+		assert.strictEqual(+rain.getAttribute('cy'), chart.yAxisRight.scale(2));
+	});
+
+	it('orders tooltip rows and circles by their position on each axis', function () {
+		let first = new Date('2025-01-01T00:00:00Z');
+		let second = new Date('2025-01-01T01:00:00Z');
+		chart.yAxisLeft.config.domain = [0, 10];
+		chart.yAxisRight.config.domain = [0, 100];
+		chart.setDatasets([
+			{ key: 'temp', label: 'Temperature', type: 'line', color: 'red',
+				values: [{ x: first, y: 2 }, { x: second, y: 8 }] },
+			{ key: 'rain', label: 'Rain', type: 'line', color: 'blue', unit: 'mm',
+				values: [{ x: first, y: 90 }, { x: second, y: 20 }] },
+		]);
+		chart.datasetRenderer.draw.flush();
+
+		for (let [date, labels, colors] of [
+			[first, ['Rain', 'Temperature'], ['blue', 'red']],
+			[second, ['Temperature', 'Rain'], ['red', 'blue']],
+		]) {
+			chart.emit('glassmove', { x: chart.xAxis.scale(date), y: 10 });
+			let rows = document.querySelectorAll('.tooltip__list dt');
+			let circles = document.querySelectorAll('.tooltip__circle');
+			assert.deepStrictEqual(Array.from(rows, row => row.textContent), labels);
+			assert.deepStrictEqual(Array.from(circles, circle => circle.getAttribute('fill')), colors);
+			assert.ok(+circles[0].getAttribute('cy') < +circles[1].getAttribute('cy'));
+		}
 	});
 
 	it('uses configurable tick and tooltip formatters across DST', function () {
