@@ -58,16 +58,25 @@ Set `yAxisRight.unit` and match it with a dataset's `unit` to use the right
 axis. Other datasets use the left axis. Each axis needs its own `ticks` config;
 the unit may also be included in dataset labels for the tooltip.
 
+Set `label` on either axis to display a vertical title next to its ticks.
+An optional `unit` is appended in parentheses, as in `Temperature (°C)`.
+A unit alone still selects an axis without adding a title. Leave enough
+space in `padding.left` and `padding.right` for both the title and the ticks
+(for example, 60 pixels on each side).
+
 An axis can use a fixed domain and reversed vertical direction. `domain` fixes
 the exact scale endpoints, while `reverse: true` places its minimum at the top
 of the plot. Values outside a fixed domain are clipped to the plot area.
 
 ```js
 config.yAxisRight = {
+	label: 'Precipitation',
 	unit: 'mm',
 	ticks: { major: { interval: 1, showLabels: true } },
 };
 config.yAxisLeft = {
+	label: 'Temperature',
+	unit: '°C',
 	domain: [0, 60],
 	reverse: true,
 	ticks: { major: { interval: 15, showLabels: true } },
